@@ -157,7 +157,10 @@ export function teamToday(team: TeamMember[], now = new Date()) {
         wellness,
         readiness: wellness ? readiness(wellness) : null,
         pain,
-        days: memberSummary(m).days,
+        days: (() => {
+          const last = [...m.recentLogs].sort((a, b) => b.date.localeCompare(a.date))[0];
+          return last ? Math.max(0, Math.round((parseISODate(today).getTime() - parseISODate(last.date).getTime()) / 86400000)) : null;
+        })(),
       };
     });
   return {
