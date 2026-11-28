@@ -1002,6 +1002,14 @@ const cs = {
   'sug.lowText': 'Podle deníku regenerace doporučujeme dnes ubrat zhruba o {pct} % a soustředit se na techniku.',
   'sug.lowApply': 'Ubrat váhy o {pct} %',
   'help.welcomeAgain': 'Projít znovu úvodního průvodce',
+  'tr.noPlanShort': 'Vytvoř si plán a aplikace ti každý den ukáže, co odcvičit – i s vahami.',
+  'tr.pickReadyPlan': 'Vybrat hotový plán',
+  'tr.orWithoutPlan': 'nebo trénuj bez plánu',
+  'tr.otherDay': 'Jiný den z plánu',
+  'tr.restTitle': 'Dnes je volno 😌',
+  'tr.restHint': 'Podle plánu dnes netrénuješ. Chceš i tak? Vyber den z plánu níže nebo dej volný trénink.',
+  'tr.thenPlan': 'Potom',
+  'tr.plansSub': 'Moje plány a knihovna',
 };
 
 export type TKey = keyof typeof cs;
@@ -1995,6 +2003,14 @@ const en: Dict = {
   'sug.lowText': 'Based on your recovery diary we suggest going about {pct}% lighter today and focusing on technique.',
   'sug.lowApply': 'Reduce weights by {pct}%',
   'help.welcomeAgain': 'Go through the welcome guide again',
+  'tr.noPlanShort': 'Create a plan and the app will show you what to train every day – weights included.',
+  'tr.pickReadyPlan': 'Pick a ready-made plan',
+  'tr.orWithoutPlan': 'or train without a plan',
+  'tr.otherDay': 'Another plan day',
+  'tr.restTitle': 'Rest day today 😌',
+  'tr.restHint': 'Your plan has no workout today. Want to train anyway? Pick a plan day below or do a free workout.',
+  'tr.thenPlan': 'Next',
+  'tr.plansSub': 'My plans and library',
 };
 
 const sk: Dict = {
@@ -2985,6 +3001,14 @@ const sk: Dict = {
   'sug.lowText': 'Podľa denníka regenerácie odporúčame dnes ubrať zhruba o {pct} % a sústrediť sa na techniku.',
   'sug.lowApply': 'Ubrať váhy o {pct} %',
   'help.welcomeAgain': 'Prejsť znova úvodného sprievodcu',
+  'tr.noPlanShort': 'Vytvor si plán a aplikácia ti každý deň ukáže, čo odcvičiť – aj s váhami.',
+  'tr.pickReadyPlan': 'Vybrať hotový plán',
+  'tr.orWithoutPlan': 'alebo trénuj bez plánu',
+  'tr.otherDay': 'Iný deň z plánu',
+  'tr.restTitle': 'Dnes je voľno 😌',
+  'tr.restHint': 'Podľa plánu dnes netrénuješ. Chceš aj tak? Vyber deň z plánu nižšie alebo daj voľný tréning.',
+  'tr.thenPlan': 'Potom',
+  'tr.plansSub': 'Moje plány a knižnica',
 };
 
 export const DICTS: Record<Lang, Dict> = { cs, en, sk };

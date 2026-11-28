@@ -40,7 +40,7 @@ export default function TrainingScreen() {
         <BigLink
           icon="calendar"
           title={t('tr.sheetPlans')}
-          sub={plan ? plan.name : t('tr.noActivePlan')}
+          sub={plan ? plan.name : t('tr.plansSub')}
           color={colors.primary}
           onPress={() => router.push('/plans')}
           compact={coach}
