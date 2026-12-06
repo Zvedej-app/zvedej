@@ -54,9 +54,14 @@ export function CalendarList({ width }: { width: number }) {
         <Chip label={t('csv.past')} on={view === 'past'} onPress={() => setView('past')} />
         <Chip icon="trophy-outline" label={t('csv.results')} on={view === 'results'} onPress={() => setView('results')} />
       </Row>
-      {view !== 'results' && <Legend />}
-      {view === 'results' && <T v="small" muted>{t('csv.resultsHint')}</T>}
-      {(view === 'results' ? results.stale : feed.stale) && !(view === 'results' ? results.loading : feed.loading) && <SnapshotBanner />}
+      {view === 'results' && (
+        <T v="small" muted>
+          {t('csv.resultsHint')}
+        </T>
+      )}
+      {(view === 'results' ? results.stale : feed.stale) && !(view === 'results' ? results.loading : feed.loading) && (
+        <SnapshotBanner />
+      )}
     </View>
   );
 
@@ -73,7 +78,9 @@ export function CalendarList({ width }: { width: number }) {
           data={results.items}
           keyExtractor={(i) => i.id}
           contentContainerStyle={{ padding: 16, gap: 10, paddingBottom: 32 }}
-          refreshControl={<RefreshControl refreshing={results.refreshing} onRefresh={results.refresh} tintColor={colors.primary} />}
+          refreshControl={
+            <RefreshControl refreshing={results.refreshing} onRefresh={results.refresh} tintColor={colors.primary} />
+          }
           ListHeaderComponent={header}
           ListEmptyComponent={results.loading ? <Loading /> : <Empty icon="trophy-outline" text={t('csv.empty')} />}
           ListFooterComponent={results.items.length ? footer : undefined}
@@ -99,25 +106,6 @@ export function CalendarList({ width }: { width: number }) {
   );
 }
 
-function Legend() {
-  const style = useCategoryStyle();
-  return (
-    <Row gap={14} style={{ flexWrap: 'wrap' }}>
-      {(['mcr', 'liga', 'other'] as EventCategory[]).map((c) => {
-        const s = style(c);
-        return (
-          <Row key={c} gap={6}>
-            <View style={{ width: 10, height: 10, borderRadius: 5, backgroundColor: s.color }} />
-            <T v="caption" muted>
-              {s.label}
-            </T>
-          </Row>
-        );
-      })}
-    </Row>
-  );
-}
-
 function EventCard({ item, locale, past }: { item: FeedItem; locale: string; past: boolean }) {
   const { colors, t } = useSettings();
   const catStyle = useCategoryStyle()(item.category);
@@ -126,7 +114,14 @@ function EventCard({ item, locale, past }: { item: FeedItem; locale: string; pas
   return (
     <Card
       onPress={() => open(item.link)}
-      style={{ flexDirection: 'row', gap: 14, alignItems: 'center', borderLeftWidth: 4, borderLeftColor: catStyle.color, opacity: past ? 0.92 : 1 }}
+      style={{
+        flexDirection: 'row',
+        gap: 14,
+        alignItems: 'center',
+        borderLeftWidth: 4,
+        borderLeftColor: catStyle.color,
+        opacity: past ? 0.92 : 1,
+      }}
     >
       <View style={[styles.dateBox, { backgroundColor: catStyle.color }]}>
         <T v="h2" color="#FFF" style={{ lineHeight: 26 }}>
@@ -180,7 +175,10 @@ function ResultCard({ item, locale }: { item: ResultItem; locale: string }) {
   const cat: EventCategory = lower.includes('mčr') ? 'mcr' : 'liga';
   const color = colors[cat];
   return (
-    <Card onPress={() => open(item.link)} style={{ flexDirection: 'row', gap: 14, alignItems: 'center', borderLeftWidth: 4, borderLeftColor: color }}>
+    <Card
+      onPress={() => open(item.link)}
+      style={{ flexDirection: 'row', gap: 14, alignItems: 'center', borderLeftWidth: 4, borderLeftColor: color }}
+    >
       <View style={[styles.dateBox, { backgroundColor: color }]}>
         <Ionicons name="trophy" size={26} color="#FFF" />
       </View>

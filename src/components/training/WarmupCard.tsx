@@ -8,8 +8,11 @@ import { useTraining } from '../../providers/TrainingProvider';
 import { Button, IconButton, Row, T } from '../ui';
 import { RoutinePickSheet, routineItemLabel } from './RoutineSheet';
 
-/** V tréninku: rozcvička k odškrtání a tlačítka pro přidání rozcvičky / doplňků. */
-export function WarmupCard() {
+/**
+ * V tréninku: rozcvička k odškrtání (part="warmup", nahoře) a přidání doplňků (part="accessory",
+ * dole vedle „Přidat cvik“ – doplňky se přidávají na konec tréninku).
+ */
+export function WarmupCard({ part = 'warmup' }: { part?: 'warmup' | 'accessory' }) {
   const { t, settings, colors, tap } = useSettings();
   const training = useTraining();
   const w = training.active?.warmup ?? null;
@@ -21,7 +24,7 @@ export function WarmupCard() {
 
   return (
     <View style={{ gap: 10 }}>
-      {w ? (
+      {part === 'warmup' && w ? (
         <View
           style={{
             backgroundColor: all ? colors.primarySoft : colors.surface,
@@ -82,26 +85,19 @@ export function WarmupCard() {
             })}
         </View>
       ) : null}
-      <Row gap={8}>
-        {!w && (
-          <Button
-            small
-            kind="secondary"
-            icon="body-outline"
-            title={t('rt.addWarmup')}
-            onPress={() => setPick('warmup')}
-            style={{ flex: 1 }}
-          />
-        )}
+      {part === 'warmup' && !w && (
         <Button
           small
-          kind="secondary"
-          icon="add-circle-outline"
-          title={t('rt.addAccessory')}
-          onPress={() => setPick('accessory')}
-          style={{ flex: 1 }}
+          kind="ghost"
+          icon="body-outline"
+          title={t('rt.addWarmupLong')}
+          onPress={() => setPick('warmup')}
+          style={{ alignSelf: 'flex-start', paddingHorizontal: 4 }}
         />
-      </Row>
+      )}
+      {part === 'accessory' && (
+        <Button kind="secondary" icon="add-circle-outline" title={t('rt.addAccessory')} onPress={() => setPick('accessory')} />
+      )}
       <RoutinePickSheet
         kind={pick ?? 'warmup'}
         visible={pick !== null}

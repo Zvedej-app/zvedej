@@ -1011,6 +1011,7 @@ const cs = {
   'tr.thenPlan': 'Potom',
   'tr.plansSub': 'Moje plány a knihovna',
   'tr.notesPh': 'Např. technika trhu šla dobře, koleno trochu bolelo',
+  'rt.addWarmupLong': 'Přidat rozcvičku',
 };
 
 export type TKey = keyof typeof cs;
@@ -2013,6 +2014,7 @@ const en: Dict = {
   'tr.thenPlan': 'Next',
   'tr.plansSub': 'My plans and library',
   'tr.notesPh': 'E.g. snatch technique felt good, knee was a bit sore',
+  'rt.addWarmupLong': 'Add a warm-up',
 };
 
 const sk: Dict = {
@@ -3012,6 +3014,7 @@ const sk: Dict = {
   'tr.thenPlan': 'Potom',
   'tr.plansSub': 'Moje plány a knižnica',
   'tr.notesPh': 'Napr. technika trhu išla dobre, koleno trochu bolelo',
+  'rt.addWarmupLong': 'Pridať rozcvičku',
 };
 
 export const DICTS: Record<Lang, Dict> = { cs, en, sk };
