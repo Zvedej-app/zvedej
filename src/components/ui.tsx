@@ -31,13 +31,14 @@ export type IconName = React.ComponentProps<typeof Ionicons>['name'];
 type Variant = 'h1' | 'h2' | 'h3' | 'body' | 'small' | 'caption' | 'label';
 
 const VARIANTS: Record<Variant, TextStyle> = {
-  h1: { fontSize: 28, fontFamily: FONTS.black, letterSpacing: -0.6 },
-  h2: { fontSize: 22, fontFamily: FONTS.black, letterSpacing: -0.4 },
-  h3: { fontSize: 17, fontFamily: FONTS.bold, letterSpacing: -0.1 },
+  h1: { fontSize: 28, lineHeight: 34, fontFamily: FONTS.bold },
+  h2: { fontSize: 22, lineHeight: 28, fontFamily: FONTS.bold },
+  h3: { fontSize: 17, lineHeight: 22, fontFamily: FONTS.bold },
   body: { fontSize: 15, lineHeight: 21 },
   small: { fontSize: 13, lineHeight: 18 },
   caption: { fontSize: 12, lineHeight: 16 },
-  label: { fontSize: 12, fontFamily: FONTS.bold, letterSpacing: 0.6, textTransform: 'uppercase' },
+  // štítky v běžném psaní (bez VELKÝCH PÍSMEN a prostrkání)
+  label: { fontSize: 13, lineHeight: 18, fontFamily: FONTS.semi },
 };
 
 export function T({
@@ -402,12 +403,16 @@ export function Segmented<K extends string>({
               tap();
               onChange(o.key);
             }}
-            style={[styles.segmentItem, on && { backgroundColor: colors.accent }]}
+            // vybraná položka = světlejší plocha s jemnou linkou, barvu nechává hlavní akci na obrazovce
+            style={[
+              styles.segmentItem,
+              on && { backgroundColor: colors.bg, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.border },
+            ]}
           >
-            {o.icon && <Ionicons name={o.icon} size={15} color={on ? colors.onPrimary : colors.textMuted} />}
+            {o.icon && <Ionicons name={o.icon} size={15} color={on ? colors.primary : colors.textMuted} />}
             <RNText
               numberOfLines={1}
-              style={{ color: on ? colors.onPrimary : colors.textMuted, fontWeight: '700', fontSize: 13 }}
+              style={{ color: on ? colors.primary : colors.textMuted, fontFamily: FONTS.bold, fontSize: 13 }}
             >
               {o.label}
             </RNText>
@@ -428,11 +433,11 @@ export function Chip({ label, on, onPress, icon }: { label: string; on?: boolean
       }}
       style={[
         styles.chip,
-        { borderColor: on ? colors.accent : colors.border, backgroundColor: on ? colors.accent : colors.surface },
+        { borderColor: on ? colors.primary : colors.border, backgroundColor: on ? colors.primary : colors.surface },
       ]}
     >
-      {icon && <Ionicons name={icon} size={14} color={on ? colors.onPrimary : colors.text} />}
-      <RNText style={{ color: on ? colors.onPrimary : colors.text, fontWeight: '600', fontSize: 13 }}>{label}</RNText>
+      {icon && <Ionicons name={icon} size={14} color={on ? colors.onPrimary : colors.textMuted} />}
+      <RNText style={{ color: on ? colors.onPrimary : colors.text, fontFamily: FONTS.medium, fontSize: 13 }}>{label}</RNText>
     </Pressable>
   );
 }
@@ -460,7 +465,7 @@ export function Avatar({ uri, name, size = 44, ring }: { uri?: string | null; na
         justifyContent: 'center',
       }}
     >
-      <RNText style={{ color: colors.primary, fontWeight: '800', fontSize: size * 0.38 }}>{initials || '?'}</RNText>
+      <RNText style={{ color: colors.primary, fontWeight: '600', fontSize: size * 0.38 }}>{initials || '?'}</RNText>
     </View>
   );
   if (!ring) return inner;
@@ -740,22 +745,23 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
     paddingVertical: 10,
   },
-  segment: { flexDirection: 'row', padding: 3, borderRadius: radius.md, borderWidth: StyleSheet.hairlineWidth },
+  // vnořené zaoblení: položka = 12 − 4 = 8
+  segment: { flexDirection: 'row', padding: 4, borderRadius: radius.md, borderWidth: StyleSheet.hairlineWidth },
   segmentItem: {
     flex: 1,
     flexDirection: 'row',
-    gap: 5,
+    gap: 6,
     alignItems: 'center',
     justifyContent: 'center',
     paddingVertical: 8,
-    borderRadius: radius.sm + 2,
+    borderRadius: radius.sm,
   },
   chip: {
     flexDirection: 'row',
-    gap: 5,
+    gap: 6,
     alignItems: 'center',
     paddingHorizontal: 12,
-    paddingVertical: 7,
+    paddingVertical: 8,
     borderRadius: radius.pill,
     borderWidth: 1,
   },

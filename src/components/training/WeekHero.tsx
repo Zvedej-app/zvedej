@@ -133,7 +133,7 @@ const styles = StyleSheet.create({
   ringCenter: { position: 'absolute', top: 0, height: 86, width: 86, alignItems: 'center', justifyContent: 'center' },
   ringText: { color: '#FFF', fontSize: 26, fontFamily: FONTS.black },
   ringOf: { color: 'rgba(255,255,255,0.6)', fontSize: 16, fontFamily: FONTS.semi },
-  ringLabel: { color: 'rgba(255,255,255,0.8)', fontSize: 12, fontFamily: FONTS.semi, letterSpacing: 0.4 },
+  ringLabel: { color: 'rgba(255,255,255,0.8)', fontSize: 12, fontFamily: FONTS.semi },
   days: { flexDirection: 'row', justifyContent: 'space-between' },
   dayName: { color: 'rgba(255,255,255,0.65)', fontSize: 12, fontFamily: FONTS.semi },
   dot: {

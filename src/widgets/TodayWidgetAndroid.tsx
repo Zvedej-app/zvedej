@@ -11,11 +11,11 @@ const TodayWidgetAndroid = (props: TodayWidgetProps) => {
     <Column modifiers={[fillMaxSize(), background('#000072'), paddingAll(12)]}>
       <Row>
         <Text color="#FFFFFF" style={{ fontSize: 12, fontWeight: 'bold' }}>
-          ZVEDEJ
+          Zvedej
         </Text>
         <Spacer modifiers={[weight(1)]} />
-        <Text color="#FF8A3D" style={{ fontSize: 13, fontWeight: 'bold' }}>
-          {`🔥 ${props.streak}`}
+        <Text color="#FFFFFF" style={{ fontSize: 13, fontWeight: 'bold' }}>
+          {String(props.streak)}
         </Text>
       </Row>
       <Text color="#FFFFFF" maxLines={2} style={{ fontSize: 18, fontWeight: '900' }}>

@@ -199,8 +199,8 @@ export default function Welcome() {
                 <View style={{ backgroundColor: '#FFF', borderRadius: 20, padding: 18, gap: 8 }}>
                   <Row gap={8}>
                     <Ionicons name="sparkles" size={18} color={FLAG.red} />
-                    <T v="caption" color={FLAG.red} style={{ fontFamily: FONTS.black, letterSpacing: 0.6 }}>
-                      {t('wel.recommended').toUpperCase()}
+                    <T v="small" color={FLAG.red} style={{ fontFamily: FONTS.bold }}>
+                      {t('wel.recommended')}
                     </T>
                   </Row>
                   <T v="h2" color={BLUE[800]}>
@@ -266,7 +266,10 @@ export default function Welcome() {
                     const current = activePlan(training.data);
                     if (
                       current &&
-                      !(await confirm(t('lib.replaceQ', { name: current.name }), { ok: t('common.yes'), cancel: t('common.cancel') }))
+                      !(await confirm(t('lib.replaceQ', { name: current.name }), {
+                        ok: t('common.yes'),
+                        cancel: t('common.cancel'),
+                      }))
                     )
                       return;
                     createPlanFromTemplate(training, rec.id, settings.lang, true);

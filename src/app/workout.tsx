@@ -382,7 +382,7 @@ export default function WorkoutScreen() {
                   <T v="caption" color="rgba(255,255,255,0.85)">
                     {t('tr.upNext')}
                   </T>
-                  <T color="#FFF" style={{ fontSize: 26, fontWeight: '900', lineHeight: 32 }} numberOfLines={2}>
+                  <T color="#FFF" style={{ fontSize: 26, fontWeight: '600', lineHeight: 32 }} numberOfLines={2}>
                     {rest.next ? rest.next.name : t('tr.restOver')}
                   </T>
                   {rest.next && (
@@ -409,7 +409,7 @@ export default function WorkoutScreen() {
                   <T v="caption" color="rgba(255,255,255,0.9)">
                     {t('tr.rest')}
                   </T>
-                  <T color="#FFF" style={{ fontSize: 30, fontWeight: '900', fontVariant: ['tabular-nums'] }}>
+                  <T color="#FFF" style={{ fontSize: 30, fontWeight: '600', fontVariant: ['tabular-nums'] }}>
                     {mmss(Math.ceil(left / 1000))}
                   </T>
                   {rest.next && (
@@ -492,7 +492,7 @@ export default function WorkoutScreen() {
                 }}
               >
                 <Ionicons name="scale-outline" size={18} color={colors.primary} />
-                <T style={{ fontSize: 18, fontWeight: '800' }}>{bw ? formatBodyweight(bw, settings.unit) : '—'}</T>
+                <T style={{ fontSize: 18, fontWeight: '600' }}>{bw ? formatBodyweight(bw, settings.unit) : '—'}</T>
               </View>
             </Pressable>
           </Row>

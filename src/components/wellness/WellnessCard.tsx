@@ -24,7 +24,7 @@ export function WellnessCard() {
       <Card onPress={() => router.push('/wellness')} style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
         <Ionicons name="moon-outline" size={24} color={colors.primary} />
         <View style={{ flex: 1 }}>
-          <T style={{ fontWeight: '800' }}>{t('well.title')}</T>
+          <T style={{ fontWeight: '600' }}>{t('well.title')}</T>
           <T v="caption" muted>
             {t('well.intro')}
           </T>
@@ -42,7 +42,7 @@ export function WellnessCard() {
           <T v="label" muted>
             {t('well.readinessToday')}
           </T>
-          <T style={{ fontWeight: '800' }}>{readinessText(score, t)}</T>
+          <T style={{ fontWeight: '600' }}>{readinessText(score, t)}</T>
           {today.pain ? (
             <T v="caption" color={colors.accent}>
               {t('well.painNoted')}
@@ -59,13 +59,13 @@ export function WellnessCard() {
       <Row style={{ justifyContent: 'space-between' }} gap={10}>
         <Ionicons name="moon" size={22} color={colors.primary} />
         <View style={{ flex: 1 }}>
-          <T style={{ fontWeight: '800' }}>{t('well.howToday')}</T>
+          <T style={{ fontWeight: '600' }}>{t('well.howToday')}</T>
           <T v="caption" muted>
             {t('well.tenSeconds')}
           </T>
         </View>
         {!open && (
-          <T color={colors.primary} style={{ fontWeight: '800' }} onPress={() => setOpen(true)}>
+          <T color={colors.primary} style={{ fontWeight: '600' }} onPress={() => setOpen(true)}>
             {t('well.fillIn')}
           </T>
         )}

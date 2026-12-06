@@ -88,7 +88,7 @@ export default function AuthScreen() {
       <LinearGradient colors={[BLUE[500], BLUE[800]]} style={desktop ? { flex: 1, justifyContent: 'center' } : styles.hero}>
         <SafeAreaView edges={['top']} style={{ alignItems: 'center', gap: 6, paddingBottom: 28, paddingTop: 24 }}>
           <BarbellLogo size={150} color="#FFFFFF" accent={BLUE[200]} />
-          <T v="h1" color="#FFFFFF" style={{ fontSize: 40, fontWeight: '900' }}>
+          <T v="h1" color="#FFFFFF" style={{ fontSize: 40, fontWeight: '600' }}>
             Zvedej
           </T>
           <T color="rgba(255,255,255,0.85)" style={{ textAlign: 'center', paddingHorizontal: 32 }}>

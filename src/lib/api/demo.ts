@@ -292,7 +292,7 @@ async function ensureSeed() {
       month,
       videoUrl: SAMPLE_VIDEOS[0],
       thumbnailUrl: null,
-      caption: 'Trh 115 kg z bloků 🔥',
+      caption: 'Trh 115 kg z bloků',
       baseLikes: 42,
       createdAt: new Date(now - 86400000 * 9).toISOString(),
     },

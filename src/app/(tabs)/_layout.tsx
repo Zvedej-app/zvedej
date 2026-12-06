@@ -148,7 +148,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
     gap: 4,
   },
-  brand: { fontSize: 30, fontWeight: '900', letterSpacing: -0.5, paddingHorizontal: 12, marginBottom: 24 },
+  brand: { fontSize: 30, fontWeight: '600', letterSpacing: -0.5, paddingHorizontal: 12, marginBottom: 24 },
   sideItem: { flexDirection: 'row', alignItems: 'center', gap: 14, paddingVertical: 12, paddingHorizontal: 12, borderRadius: 12 },
   sideIcon: { width: 40, alignItems: 'center' },
   sideLabel: { fontSize: 17 },

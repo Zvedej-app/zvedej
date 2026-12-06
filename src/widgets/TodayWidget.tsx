@@ -47,9 +47,9 @@ const TodayWidget = (props: TodayWidgetProps, env: WidgetEnvironment) => {
       modifiers={[padding({ all: small ? 2 : 4 }), containerBackground(BLUE, 'widget'), widgetURL('zvedej://training')]}
     >
       <HStack>
-        <Text modifiers={[font({ size: 12, weight: 'bold' }), foregroundStyle('#FFFFFF')]}>ZVEDEJ</Text>
+        <Text modifiers={[font({ size: 12, weight: 'bold' }), foregroundStyle('#FFFFFF')]}>Zvedej</Text>
         <Spacer />
-        <Text modifiers={[font({ size: 13, weight: 'black' }), foregroundStyle('#FF8A3D')]}>🔥 {props.streak}</Text>
+        <Text modifiers={[font({ size: 13, weight: 'black' }), foregroundStyle('#FFFFFF')]}>{props.streak}</Text>
       </HStack>
       <Text
         modifiers={[

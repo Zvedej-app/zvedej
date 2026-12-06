@@ -86,7 +86,7 @@ export default function AthleteScreen() {
               <T v="caption" color={colors.primary}>
                 {exerciseName(l, settings.lang)}
               </T>
-              <T style={{ fontWeight: '800' }} color={colors.primary}>
+              <T style={{ fontWeight: '600' }} color={colors.primary}>
                 {formatWeight(data.maxes[l], settings.unit)}
               </T>
             </View>

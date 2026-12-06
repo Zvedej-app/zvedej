@@ -132,13 +132,13 @@ export function ProfileView({ profile, own, onRefresh }: { profile: Profile; own
             <Row style={{ justifyContent: 'center', gap: 22, flexWrap: 'wrap', marginTop: 4 }}>
               <T v="small" muted style={{ textAlign: 'center' }}>
                 {t('pr.sinclair')}:{' '}
-                <T v="small" style={{ fontWeight: '800' }}>
+                <T v="small" style={{ fontWeight: '600' }}>
                   {formatNumber(sinclair, 2)}
                 </T>
               </T>
               <T v="small" muted style={{ textAlign: 'center' }}>
                 {t('pr.bodyweight')}:{' '}
-                <T v="small" style={{ fontWeight: '800' }}>
+                <T v="small" style={{ fontWeight: '600' }}>
                   {formatBodyweight(profile.bodyweight, settings.unit)}
                 </T>
               </T>

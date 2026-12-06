@@ -1,3 +1,4 @@
+import { Ionicons } from '@expo/vector-icons';
 import type { ErrorBoundaryProps } from 'expo-router';
 import * as Linking from 'expo-linking';
 import React from 'react';
@@ -16,7 +17,7 @@ export function ErrorScreen({ error, retry }: ErrorBoundaryProps) {
   };
   return (
     <View style={styles.wrap}>
-      <Text style={styles.emoji}>🏋️</Text>
+      <Ionicons name="barbell-outline" size={44} color="#000072" style={styles.icon} />
       <Text style={styles.title}>Něco se pokazilo</Text>
       <Text style={styles.text}>Tvoje tréninky jsou v bezpečí – ukládají se průběžně. Zkus to prosím znovu.</Text>
       <Text style={styles.sub}>Something went wrong. Your workouts are safe – please try again.</Text>
@@ -37,8 +38,8 @@ export function ErrorScreen({ error, retry }: ErrorBoundaryProps) {
 
 const styles = StyleSheet.create({
   wrap: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 28, gap: 10, backgroundColor: '#FFFFFF' },
-  emoji: { fontSize: 48 },
-  title: { fontSize: 24, fontWeight: '800', color: '#0A1633', textAlign: 'center' },
+  icon: { marginBottom: 4 },
+  title: { fontSize: 24, fontWeight: '600', color: '#0A1633', textAlign: 'center' },
   text: { fontSize: 16, color: '#0A1633', textAlign: 'center', lineHeight: 22 },
   sub: { fontSize: 13, color: '#5B6B84', textAlign: 'center' },
   btn: { marginTop: 10, backgroundColor: '#000072', borderRadius: 14, paddingHorizontal: 28, paddingVertical: 14 },

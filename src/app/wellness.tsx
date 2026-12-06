@@ -87,7 +87,7 @@ export default function WellnessScreen() {
               <T v="label" muted>
                 {t('well.weekAvg')}
               </T>
-              <T style={{ fontWeight: '800' }}>{readinessText(week, t)}</T>
+              <T style={{ fontWeight: '600' }}>{readinessText(week, t)}</T>
               <T v="caption" muted>
                 {t(`well.advice.${week >= 70 ? 'good' : week >= 45 ? 'ok' : 'low'}` as TKey)}
               </T>

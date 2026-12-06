@@ -69,7 +69,7 @@ export function ClubBadge({
         justifyContent: 'center',
       }}
     >
-      <T color="#FFF" style={{ fontWeight: '800', fontSize: size * 0.4 }}>
+      <T color="#FFF" style={{ fontWeight: '600', fontSize: size * 0.4 }}>
         {initials || club.name[0]}
       </T>
     </View>
