@@ -751,6 +751,7 @@ const styles = StyleSheet.create({
     borderRadius: radius.sm + 2,
   },
   chip: {
+    minHeight: 36,
     flexDirection: 'row',
     gap: 5,
     alignItems: 'center',

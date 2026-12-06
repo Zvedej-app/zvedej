@@ -162,10 +162,12 @@ export function TodayView() {
           </Row>
         </Card>
       ) : (
-        <Card style={{ borderRadius: 22, padding: 18, gap: 10, borderWidth: 1.5, borderColor: colors.accent }}>
+        <Card
+          style={{ borderRadius: 22, padding: 18, gap: 10, borderWidth: 1.5, borderColor: day ? colors.accent : colors.primary }}
+        >
           <Row style={{ justifyContent: 'space-between' }}>
             <View style={{ flex: 1 }}>
-              <T v="label" color={colors.accent}>
+              <T v="label" color={day ? colors.accent : colors.primary}>
                 {isToday || !day ? t('tr.todayTitle') : t('tr.otherDay')}
               </T>
               <T v="small" muted>
@@ -339,7 +341,7 @@ export function TodayView() {
           <Row gap={10}>
             <Ionicons name="calendar" size={20} color={colors.success} />
             <View style={{ flex: 1 }}>
-              <T v="caption" color={colors.success} style={{ fontWeight: '800' }}>
+              <T v="caption" color={colors.successText} style={{ fontWeight: '800' }}>
                 {plan.fromCoach ? t('coach.planFrom', { name: plan.fromCoach.coachName }) : t('tr.activePlan')}
               </T>
               <T style={{ fontWeight: '800', fontSize: 16 }} numberOfLines={1}>

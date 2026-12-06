@@ -8,19 +8,15 @@ import { ToolsView } from '../../components/training/ToolsView';
 import { OfflineBadge } from '../../components/OfflineBadge';
 import { Header, IconButton, Screen, Segmented, T } from '../../components/ui';
 import { TourTarget } from '../../components/tour/TourTarget';
-import { activePlan } from '../../lib/training';
 import { radius } from '../../lib/theme';
 import { useTabEnter } from '../../lib/tabReset';
 import { useAuth } from '../../providers/AuthProvider';
 import { useSettings } from '../../providers/SettingsProvider';
-import { useTraining } from '../../providers/TrainingProvider';
 
 type Tab = 'today' | 'log' | 'tools';
 
 export default function TrainingScreen() {
   const { t, colors } = useSettings();
-  const { data } = useTraining();
-  const plan = activePlan(data);
   const { profile } = useAuth();
   const coach = !!profile?.isCoach;
   const [tab, setTab] = useState<Tab>('today');
@@ -40,7 +36,7 @@ export default function TrainingScreen() {
         <BigLink
           icon="calendar"
           title={t('tr.sheetPlans')}
-          sub={plan ? plan.name : t('tr.plansSub')}
+          sub={t('tr.plansSub')}
           color={colors.primary}
           onPress={() => router.push('/plans')}
           compact={coach}

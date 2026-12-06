@@ -1010,6 +1010,7 @@ const cs = {
   'tr.restHint': 'Podle plánu dnes netrénuješ. Chceš i tak? Vyber den z plánu níže nebo dej volný trénink.',
   'tr.thenPlan': 'Potom',
   'tr.plansSub': 'Moje plány a knihovna',
+  'tr.notesPh': 'Např. technika trhu šla dobře, koleno trochu bolelo',
 };
 
 export type TKey = keyof typeof cs;
@@ -2011,6 +2012,7 @@ const en: Dict = {
   'tr.restHint': 'Your plan has no workout today. Want to train anyway? Pick a plan day below or do a free workout.',
   'tr.thenPlan': 'Next',
   'tr.plansSub': 'My plans and library',
+  'tr.notesPh': 'E.g. snatch technique felt good, knee was a bit sore',
 };
 
 const sk: Dict = {
@@ -3009,6 +3011,7 @@ const sk: Dict = {
   'tr.restHint': 'Podľa plánu dnes netrénuješ. Chceš aj tak? Vyber deň z plánu nižšie alebo daj voľný tréning.',
   'tr.thenPlan': 'Potom',
   'tr.plansSub': 'Moje plány a knižnica',
+  'tr.notesPh': 'Napr. technika trhu išla dobre, koleno trochu bolelo',
 };
 
 export const DICTS: Record<Lang, Dict> = { cs, en, sk };

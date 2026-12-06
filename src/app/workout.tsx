@@ -12,7 +12,7 @@ import { FormBanner } from '../components/training/FormBanner';
 import { formatTonnage } from '../components/training/format';
 import { logRecords, logSetCount, logTonnage, weekStreak } from '../lib/training';
 import { Button, Chip, Empty, Field, Header, IconButton, Row, Screen, Sheet, T } from '../components/ui';
-import { range, Wheel } from '../components/WheelPicker';
+import { ITEM_H, range, Wheel } from '../components/WheelPicker';
 import { exerciseName } from '../data/exercises';
 import { confirm, toast } from '../lib/dialog';
 import type { TKey } from '../lib/i18n';
@@ -437,13 +437,6 @@ export default function WorkoutScreen() {
           contentContainerStyle={{ paddingHorizontal: 16, gap: 12, paddingBottom: 8 }}
           keyboardShouldPersistTaps="handled"
         >
-          <Field
-            label={t('tr.workoutNotes')}
-            value={notes}
-            onChangeText={setNotes}
-            multiline
-            inputStyle={{ minHeight: 44, paddingTop: 9, paddingBottom: 9, fontSize: 15 }}
-          />
           <T v="label" muted>
             {t('tr.feelingTitle')}
           </T>
@@ -458,22 +451,21 @@ export default function WorkoutScreen() {
             ))}
           </Row>
           {/* náročnost a tělesná hmotnost vedle sebe, aby se vše vešlo bez posouvání */}
-          <Row style={{ justifyContent: 'space-around', alignItems: 'center' }}>
-            <Wheel
-              label={t('tr.rpe')}
-              values={RPE}
-              value={rpe}
-              onChange={setRpe}
-              width={130}
-              rows={3}
-              format={(v) => String(v).replace('.', ',')}
-            />
-            <Pressable
-              accessibilityRole="button"
-              onPress={() => setBwSheet(true)}
-              style={{ alignItems: 'center', gap: 6, paddingTop: 4 }}
-            >
-              <T v="label" muted>
+          <Row style={{ alignItems: 'flex-start' }}>
+            <View style={{ flex: 1, alignItems: 'center' }}>
+              <Wheel
+                label={t('tr.rpe')}
+                values={RPE}
+                value={rpe}
+                onChange={setRpe}
+                width={130}
+                rows={3}
+                format={(v) => String(v).replace('.', ',')}
+              />
+            </View>
+            {/* políčko hmotnosti v jedné rovině s vybraným řádkem náročnosti */}
+            <Pressable accessibilityRole="button" onPress={() => setBwSheet(true)} style={{ flex: 1, alignItems: 'center' }}>
+              <T v="label" muted style={{ marginBottom: 6 + ITEM_H }}>
                 {t('tr.bodyweight')}
               </T>
               <View
@@ -496,6 +488,14 @@ export default function WorkoutScreen() {
               </View>
             </Pressable>
           </Row>
+          <Field
+            label={t('tr.workoutNotes')}
+            value={notes}
+            onChangeText={setNotes}
+            multiline
+            placeholder={t('tr.notesPh')}
+            inputStyle={{ minHeight: 44, paddingTop: 9, paddingBottom: 9, fontSize: 15 }}
+          />
         </ScrollView>
         {/* tlačítko je mimo posuvnou část, takže je vždy vidět */}
         <View style={{ paddingHorizontal: 16, paddingTop: 10 }}>

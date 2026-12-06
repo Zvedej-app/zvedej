@@ -14,6 +14,8 @@ export interface Palette {
   accentSoft: string;
   danger: string;
   success: string;
+  /** zelená pro drobný text (na světlém pozadí tmavší odstín kvůli čitelnosti) */
+  successText: string;
   like: string;
   tabBar: string;
   overlay: string;
@@ -46,7 +48,7 @@ export const lightPalette: Palette = {
   surfaceAlt: '#EEF2F7',
   border: '#DCE3EC',
   text: '#0A1633',
-  textMuted: '#5B6B84',
+  textMuted: '#52627A',
   primary: FLAG.blue,
   primaryStrong: '#000060',
   primarySoft: '#DDE6F2',
@@ -55,6 +57,7 @@ export const lightPalette: Palette = {
   accentSoft: '#F8DADC',
   danger: '#D4060D',
   success: '#4CBB17',
+  successText: '#2E7D12',
   like: FLAG.red,
   tabBar: '#FFFFFF',
   overlay: 'rgba(7,20,42,0.55)',
@@ -78,6 +81,7 @@ export const darkPalette: Palette = {
   accentSoft: '#3A0B12',
   danger: '#D4060D',
   success: '#4CBB17',
+  successText: '#4CBB17',
   like: '#D4060D',
   tabBar: '#061226',
   overlay: 'rgba(0,0,0,0.6)',

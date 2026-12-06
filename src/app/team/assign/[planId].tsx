@@ -135,7 +135,7 @@ export default function AssignScreen() {
                 <View style={{ flex: 1 }}>
                   <T style={{ fontWeight: '700' }}>{name}</T>
                   {has && (
-                    <T v="caption" color={colors.success}>
+                    <T v="caption" color={colors.successText}>
                       {t('coach.alreadyHas')}
                     </T>
                   )}

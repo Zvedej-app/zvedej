@@ -1,5 +1,4 @@
 import Constants from 'expo-constants';
-import { ScreenDiagnostics } from '../../components/ScreenDiagnostics';
 import * as Linking from 'expo-linking';
 import { router } from 'expo-router';
 import * as WebBrowser from 'expo-web-browser';
@@ -325,7 +324,6 @@ export default function SettingsScreen() {
             <T v="caption" muted style={{ textAlign: 'center', paddingHorizontal: 24 }}>
               {t('app.unofficial')}
             </T>
-            <ScreenDiagnostics />
           </View>
         </Screen>
       </View>

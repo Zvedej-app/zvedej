@@ -126,7 +126,7 @@ function Big({ label, value, accent }: { label: string; value: string; accent?: 
   const { colors } = useSettings();
   return (
     <View style={{ flex: 1, gap: 1 }}>
-      <T style={{ fontFamily: FONTS.black, fontSize: 18 }} color={accent ? colors.success : undefined} numberOfLines={1}>
+      <T style={{ fontFamily: FONTS.black, fontSize: 18 }} color={accent ? colors.successText : undefined} numberOfLines={1}>
         {value}
       </T>
       <T v="caption" muted numberOfLines={1}>

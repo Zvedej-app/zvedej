@@ -17,7 +17,8 @@ import { useTraining } from '../providers/TrainingProvider';
 
 type Filter = 'all' | TemplateLevel | TemplateGoal;
 
-const LEVEL_COLOR: Record<TemplateLevel, string> = { beginner: '#4CBB17', intermediate: '#E07A00', advanced: '#D4060D' };
+// tmavší odstíny, aby byl bílý text na štítku čitelný (kontrast ≥ 4,5 : 1)
+const LEVEL_COLOR: Record<TemplateLevel, string> = { beginner: '#2E7D12', intermediate: '#B35F00', advanced: '#D4060D' };
 const GOAL_ICON: Record<TemplateGoal, React.ComponentProps<typeof Ionicons>['name']> = {
   technique: 'school',
   general: 'barbell',
@@ -48,7 +49,11 @@ export default function PlanLibrary() {
           {(['all', 'beginner', 'intermediate', 'advanced', 'technique', 'strength', 'competition'] as Filter[]).map((f) => (
             <Chip
               key={f}
-              label={f === 'all' ? t('lib.all') : t((['beginner', 'intermediate', 'advanced'].includes(f) ? `lib.level.${f}` : `lib.goal.${f}`) as TKey)}
+              label={
+                f === 'all'
+                  ? t('lib.all')
+                  : t((['beginner', 'intermediate', 'advanced'].includes(f) ? `lib.level.${f}` : `lib.goal.${f}`) as TKey)
+              }
               on={filter === f}
               onPress={() => setFilter(f)}
             />
@@ -62,7 +67,14 @@ export default function PlanLibrary() {
               key={tp.id}
               onPress={() => setOpen(tp)}
               scaleTo={0.98}
-              style={{ backgroundColor: colors.surface, borderRadius: 18, borderWidth: 1, borderColor: colors.border, padding: 16, gap: 8 }}
+              style={{
+                backgroundColor: colors.surface,
+                borderRadius: 18,
+                borderWidth: 1,
+                borderColor: colors.border,
+                padding: 16,
+                gap: 8,
+              }}
             >
               <Row gap={12}>
                 <View
@@ -79,10 +91,12 @@ export default function PlanLibrary() {
                 </View>
                 <View style={{ flex: 1 }}>
                   <T v="h3">{built.name}</T>
-                  <Row gap={6} style={{ marginTop: 3, flexWrap: 'wrap' }}>
+                  <Row gap={8} style={{ marginTop: 4 }}>
                     <Tag color={LEVEL_COLOR[tp.level]} text={t(`lib.level.${tp.level}` as TKey)} />
-                    <Tag color={colors.primary} text={t('lib.perWeek', { n: perWeek(tp) })} />
-                    {built.weeks ? <Tag color={colors.textMuted} text={t('lib.weeks', { n: built.weeks })} /> : null}
+                    <T v="small" muted style={{ fontWeight: '700' }}>
+                      {t('lib.perWeek', { n: perWeek(tp) })}
+                      {built.weeks ? ` · ${t('lib.weeks', { n: built.weeks })}` : ''}
+                    </T>
                   </Row>
                 </View>
                 <Ionicons name="chevron-forward" size={18} color={colors.textMuted} />
@@ -127,7 +141,8 @@ function Preview({
 
   const use = async (activate: boolean) => {
     if (activate && current) {
-      if (!(await confirm(t('lib.replaceQ', { name: current.name }), { ok: t('common.yes'), cancel: t('common.cancel') }))) return;
+      if (!(await confirm(t('lib.replaceQ', { name: current.name }), { ok: t('common.yes'), cancel: t('common.cancel') })))
+        return;
     }
     const id = createPlanFromTemplate(training, tp.id, settings.lang, activate);
     onClose();

@@ -169,8 +169,8 @@ export function Celebration({
             icon="share-outline"
             kind="secondary"
             onPress={() => setSharing(true)}
-            style={{ alignSelf: 'stretch', minHeight: 56, borderRadius: 16, backgroundColor: 'rgba(255,255,255,0.14)' }}
-            textColor="#FFFFFF"
+            style={{ alignSelf: 'stretch', minHeight: 56, borderRadius: 16, backgroundColor: '#FFFFFF' }}
+            textColor={BLUE[600]}
           />
         ) : null}
         <Button
