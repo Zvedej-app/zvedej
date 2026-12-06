@@ -139,7 +139,7 @@ export default function PlanEditor() {
                 <T muted>{t('tr.addExercisesHint')}</T>
                 {plan.days.map((d) => (
                   <Card key={d.id}>
-                    <T style={{ fontSize: 22, fontWeight: '600' }}>{dayLabel(d, wdName)}</T>
+                    <T style={{ fontSize: 22, fontWeight: '800' }}>{dayLabel(d, wdName)}</T>
                     <DayExercises plan={plan} day={d} onChange={(fn) => patchDay(d.id, fn)} />
                     <DayRoutines day={d} onChange={(fn) => patchDay(d.id, fn)} />
                   </Card>
@@ -412,7 +412,7 @@ function DaysSection({
                 onChangeText={(name) => patchDay(d.id, (x) => ({ ...x, name, nameAuto: false }))}
                 style={{ flex: 1 }}
                 placeholder={t('tr.dayName2')}
-                inputStyle={{ fontSize: 20, fontWeight: '600' }}
+                inputStyle={{ fontSize: 20, fontWeight: '800' }}
               />
               <IconButton
                 name="trash-outline"
@@ -498,7 +498,7 @@ function CoachPlanView({ plan }: { plan: TrainingPlan }) {
         </T>
         {plan.days.map((d) => (
           <Card key={d.id} style={{ gap: 8 }}>
-            <T style={{ fontSize: 20, fontWeight: '600' }}>{dayLabel(d, wdName)}</T>
+            <T style={{ fontSize: 20, fontWeight: '800' }}>{dayLabel(d, wdName)}</T>
             {d.exercises.length === 0 && <T muted>{t('tr.noExercises')}</T>}
             {d.exercises.map((e, i) => (
               <View

@@ -32,13 +32,17 @@ export function TeamOverview({ team }: { team: TeamMember[] }) {
     <ScrollView contentContainerStyle={{ padding: 16, gap: 18, paddingBottom: 48 }}>
       {/* souhrn dne */}
       <View style={{ backgroundColor: colors.primary, borderRadius: 20, padding: 16, gap: 12 }}>
-        <T v="small" color="rgba(255,255,255,0.75)">
-          {capitalize(formatDate(todayISO(), locale, { weekday: 'long', day: 'numeric', month: 'long' }))}
+        <T v="caption" color="rgba(255,255,255,0.75)" style={{ fontFamily: FONTS.bold, letterSpacing: 0.6 }}>
+          {formatDate(todayISO(), locale, { weekday: 'long', day: 'numeric', month: 'long' }).toUpperCase()}
         </T>
         <Row style={{ justifyContent: 'space-between' }}>
           <Big value={`${o.trainedToday.length}/${o.total}`} label={t('team.trainedToday')} />
           <Big value={String(o.plannedToday.length)} label={t('team.stillPlanned')} />
-          <Big value={String(attention)} label={t('team.needAttention')} warn={attention > 0} />
+          <Big
+            value={String(attention)}
+            label={t('team.needAttention')}
+            warn={attention > 0}
+          />
         </Row>
       </View>
 
@@ -209,5 +213,3 @@ function Item({
     </PressScale>
   );
 }
-
-const capitalize = (x: string) => x.charAt(0).toUpperCase() + x.slice(1);

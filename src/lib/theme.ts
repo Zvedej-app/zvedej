@@ -86,13 +86,10 @@ export const darkPalette: Palette = {
   other: '#8A97AB',
 };
 
-/**
- * Písmo Plus Jakarta Sans pro nadpisy, čísla a tlačítka; běžné věty a odstavce mají systémové písmo.
- * Nejtěžší řez je 700 a jen pro velká čísla – hierarchii dělá velikost a barva, ne tloušťka.
- */
+/** Písmo Plus Jakarta Sans (zaoblené, dobře čitelné) pro nadpisy, čísla a tlačítka; běžné věty a odstavce mají systémové písmo */
 export const FONTS = {
-  black: 'PlusJakartaSans_700Bold',
-  bold: 'PlusJakartaSans_600SemiBold',
+  black: 'PlusJakartaSans_800ExtraBold',
+  bold: 'PlusJakartaSans_700Bold',
   semi: 'PlusJakartaSans_600SemiBold',
   medium: 'PlusJakartaSans_500Medium',
 };

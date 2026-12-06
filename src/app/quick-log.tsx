@@ -152,7 +152,7 @@ export default function QuickLogScreen() {
                     style={{ marginTop: 2 }}
                   />
                   <View style={{ flex: 1 }}>
-                    <T style={{ fontWeight: '600' }}>
+                    <T style={{ fontWeight: '800' }}>
                       {p.exerciseId ? exerciseName(p.exerciseId, settings.lang, data.customExercises) : p.name}
                       {!p.exerciseId && !p.error ? (
                         <T v="caption" muted>

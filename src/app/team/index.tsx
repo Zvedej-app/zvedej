@@ -185,7 +185,14 @@ function Athletes({ team, unread, onChange }: { team: TeamMember[]; unread: Reco
               {well ? (
                 <Mini label={t('well.readiness')} value={String(readiness(well))} danger={readiness(well) < 45} />
               ) : (
-                <Mini label={t('tr.log.feeling')} value={s.last?.feeling ? t(`tr.feeling.${s.last.feeling}` as TKey) : '—'} />
+                <Mini
+                  label={t('tr.log.feeling')}
+                  value={
+                    s.last?.feeling
+                      ? t(`tr.feeling.${s.last.feeling}` as TKey).replace(/[^\p{Extended_Pictographic}]/gu, '') || '—'
+                      : '—'
+                  }
+                />
               )}
             </Row>
             {well?.pain ? (

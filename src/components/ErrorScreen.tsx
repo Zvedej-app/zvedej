@@ -39,7 +39,7 @@ export function ErrorScreen({ error, retry }: ErrorBoundaryProps) {
 const styles = StyleSheet.create({
   wrap: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 28, gap: 10, backgroundColor: '#FFFFFF' },
   icon: { marginBottom: 4 },
-  title: { fontSize: 24, fontWeight: '600', color: '#0A1633', textAlign: 'center' },
+  title: { fontSize: 24, fontWeight: '800', color: '#0A1633', textAlign: 'center' },
   text: { fontSize: 16, color: '#0A1633', textAlign: 'center', lineHeight: 22 },
   sub: { fontSize: 13, color: '#5B6B84', textAlign: 'center' },
   btn: { marginTop: 10, backgroundColor: '#000072', borderRadius: 14, paddingHorizontal: 28, paddingVertical: 14 },

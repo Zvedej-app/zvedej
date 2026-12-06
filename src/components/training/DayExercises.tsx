@@ -68,7 +68,7 @@ export function DayExercises({
       {day.exercises.map((e, idx) => (
         <View key={e.id} style={{ borderTopWidth: idx ? 1 : 0, borderTopColor: colors.border, paddingVertical: 12, gap: 8 }}>
           <Row>
-            <T style={{ flex: 1, fontSize: 18, fontWeight: '600', lineHeight: 24 }}>
+            <T style={{ flex: 1, fontSize: 18, fontWeight: '800', lineHeight: 24 }}>
               {exerciseName(e.exerciseId, settings.lang, training.data.customExercises, e.customName)}
             </T>
             <IconButton name="arrow-up" size={18} onPress={() => move(e.id, -1)} />

@@ -9,12 +9,11 @@ import { PAIN_AREAS } from '../../lib/wellness';
 import { useSettings } from '../../providers/SettingsProvider';
 import { Button, Chip, Field, Row, T } from '../ui';
 
-/** stupnice 1–5 (5 = nejlépe); slovní význam ukazuje popisek vpravo nad řádkem */
-const LEVELS = [1, 2, 3, 4, 5];
+const FACES = ['😫', '😕', '😐', '🙂', '😄'];
 const SCALES = ['sleep', 'energy', 'soreness', 'mood'] as const;
 type Scale = (typeof SCALES)[number];
 
-/** Denní záznam regenerace: čtyři stupnice 1–5, hodiny spánku, volitelně bolest a poznámka. */
+/** Denní záznam regenerace: čtyři řádky po pěti emoji, hodiny spánku, volitelně bolest a poznámka. */
 export function CheckIn({
   initial,
   date,
@@ -52,7 +51,8 @@ export function CheckIn({
             </T>
           </Row>
           <View style={{ flexDirection: 'row', gap: 6 }}>
-            {LEVELS.map((v) => {
+            {FACES.map((f, i) => {
+              const v = i + 1;
               const on = vals[s] === v;
               return (
                 <Pressable
@@ -67,17 +67,12 @@ export function CheckIn({
                     borderRadius: radius.md,
                     alignItems: 'center',
                     justifyContent: 'center',
-                    borderWidth: 1,
+                    borderWidth: 1.5,
                     borderColor: on ? colors.primary : colors.border,
-                    backgroundColor: on ? colors.primary : colors.surface,
+                    backgroundColor: on ? colors.primarySoft : colors.surface,
                   }}
                 >
-                  <T
-                    style={{ fontFamily: FONTS.bold, fontSize: 16, fontVariant: ['tabular-nums'] }}
-                    color={on ? colors.onPrimary : colors.textMuted}
-                  >
-                    {v}
-                  </T>
+                  <T style={{ fontSize: 22, opacity: on || !vals[s] ? 1 : 0.45 }}>{f}</T>
                 </Pressable>
               );
             })}

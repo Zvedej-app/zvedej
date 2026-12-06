@@ -126,7 +126,7 @@ export default function ModerationScreen() {
                   <Row style={{ justifyContent: 'space-between' }}>
                     <Row gap={8}>
                       <Ionicons name={KIND_ICON[r.kind]} size={18} color={colors.primary} />
-                      <T style={{ fontWeight: '600' }}>{t(`mod.kind.${r.kind}` as TKey)}</T>
+                      <T style={{ fontWeight: '800' }}>{t(`mod.kind.${r.kind}` as TKey)}</T>
                       {r.status !== 'open' && (
                         <T v="caption" muted>
                           · {t(`mod.status.${r.status}` as TKey)}
@@ -310,7 +310,7 @@ function AppealsList() {
       {list.map((a) => (
         <Card key={a.id} style={{ gap: 8 }}>
           <Row style={{ justifyContent: 'space-between' }}>
-            <T style={{ fontWeight: '600' }}>{a.userName || '—'}</T>
+            <T style={{ fontWeight: '800' }}>{a.userName || '—'}</T>
             <T v="caption" muted>
               {new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit' }).format(
                 new Date(a.createdAt),

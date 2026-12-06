@@ -149,7 +149,7 @@ export default function ChallengeScreen() {
                 </View>
                 <Row gap={4}>
                   <Ionicons name="heart" size={16} color="#D4060D" />
-                  <T color="#FFF" style={{ fontWeight: '600' }}>
+                  <T color="#FFF" style={{ fontWeight: '800' }}>
                     {item.likesCount}
                   </T>
                 </Row>
@@ -183,7 +183,7 @@ export default function ChallengeScreen() {
                 <View style={styles.winnerShade} />
                 <Ionicons name="trophy" size={30} color="#F2C230" />
                 <Avatar uri={item.author.avatarUrl} name={`${item.author.firstName} ${item.author.lastName}`} size={56} ring />
-                <T color="#FFF" style={{ fontWeight: '600', textAlign: 'center' }} numberOfLines={2}>
+                <T color="#FFF" style={{ fontWeight: '800', textAlign: 'center' }} numberOfLines={2}>
                   {item.author.firstName} {item.author.lastName}
                 </T>
                 <T v="caption" color="rgba(255,255,255,0.85)">
@@ -228,7 +228,7 @@ export default function ChallengeScreen() {
                 <T v="small" color="rgba(255,255,255,0.75)">
                   {t('ch.theme')}:{' '}
                 </T>
-                <T v="small" color="#FFF" style={{ fontWeight: '600' }}>
+                <T v="small" color="#FFF" style={{ fontWeight: '800' }}>
                   {theme.title[settings.lang]}
                 </T>
               </T>
@@ -241,7 +241,7 @@ export default function ChallengeScreen() {
                   v="small"
                   color={view === k ? '#FFF' : 'rgba(255,255,255,0.6)'}
                   style={{
-                    fontWeight: '600',
+                    fontWeight: '800',
                     borderBottomWidth: 2,
                     borderBottomColor: view === k ? '#FFF' : 'transparent',
                     paddingBottom: 4,

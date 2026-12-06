@@ -170,7 +170,7 @@ function Pill({
       }}
     >
       <Ionicons name={icon} size={14 * u} color={color} />
-      <Text style={txt(13, FONTS.bold, color)}>{text}</Text>
+      <Text style={txt(12, FONTS.black, color, { letterSpacing: 0.8 * u })}>{text.toUpperCase()}</Text>
     </View>
   );
 }

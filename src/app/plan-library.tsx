@@ -48,11 +48,7 @@ export default function PlanLibrary() {
           {(['all', 'beginner', 'intermediate', 'advanced', 'technique', 'strength', 'competition'] as Filter[]).map((f) => (
             <Chip
               key={f}
-              label={
-                f === 'all'
-                  ? t('lib.all')
-                  : t((['beginner', 'intermediate', 'advanced'].includes(f) ? `lib.level.${f}` : `lib.goal.${f}`) as TKey)
-              }
+              label={f === 'all' ? t('lib.all') : t((['beginner', 'intermediate', 'advanced'].includes(f) ? `lib.level.${f}` : `lib.goal.${f}`) as TKey)}
               on={filter === f}
               onPress={() => setFilter(f)}
             />
@@ -66,42 +62,27 @@ export default function PlanLibrary() {
               key={tp.id}
               onPress={() => setOpen(tp)}
               scaleTo={0.98}
-              style={{
-                backgroundColor: colors.surface,
-                borderRadius: 16,
-                borderWidth: 1,
-                borderColor: colors.border,
-                padding: 16,
-                gap: 8,
-              }}
+              style={{ backgroundColor: colors.surface, borderRadius: 18, borderWidth: 1, borderColor: colors.border, padding: 16, gap: 8 }}
             >
               <Row gap={12}>
                 <View
                   style={{
-                    width: 40,
-                    height: 40,
-                    borderRadius: 12,
-                    backgroundColor: colors.primarySoft,
+                    width: 44,
+                    height: 44,
+                    borderRadius: 14,
+                    backgroundColor: colors.primary,
                     alignItems: 'center',
                     justifyContent: 'center',
                   }}
                 >
-                  <Ionicons name={GOAL_ICON[tp.goal]} size={20} color={colors.primary} />
+                  <Ionicons name={GOAL_ICON[tp.goal]} size={22} color="#FFF" />
                 </View>
-                <View style={{ flex: 1, gap: 2 }}>
+                <View style={{ flex: 1 }}>
                   <T v="h3">{built.name}</T>
-                  {/* úroveň jako malá barevná tečka, zbytek jako klidný text */}
-                  <Row gap={6}>
-                    <View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: LEVEL_COLOR[tp.level] }} />
-                    <T v="small" muted>
-                      {[
-                        t(`lib.level.${tp.level}` as TKey),
-                        t('lib.perWeek', { n: perWeek(tp) }),
-                        built.weeks ? t('lib.weeks', { n: built.weeks }) : null,
-                      ]
-                        .filter(Boolean)
-                        .join(' · ')}
-                    </T>
+                  <Row gap={6} style={{ marginTop: 3, flexWrap: 'wrap' }}>
+                    <Tag color={LEVEL_COLOR[tp.level]} text={t(`lib.level.${tp.level}` as TKey)} />
+                    <Tag color={colors.primary} text={t('lib.perWeek', { n: perWeek(tp) })} />
+                    {built.weeks ? <Tag color={colors.textMuted} text={t('lib.weeks', { n: built.weeks })} /> : null}
                   </Row>
                 </View>
                 <Ionicons name="chevron-forward" size={18} color={colors.textMuted} />
@@ -115,6 +96,16 @@ export default function PlanLibrary() {
       </ScrollView>
       <Preview tp={open} onClose={() => setOpen(null)} training={training} />
     </Screen>
+  );
+}
+
+function Tag({ color, text }: { color: string; text: string }) {
+  return (
+    <View style={{ borderRadius: 999, paddingHorizontal: 9, paddingVertical: 3, backgroundColor: color }}>
+      <T v="caption" color="#FFF" style={{ fontFamily: FONTS.bold }}>
+        {text}
+      </T>
+    </View>
   );
 }
 
@@ -136,8 +127,7 @@ function Preview({
 
   const use = async (activate: boolean) => {
     if (activate && current) {
-      if (!(await confirm(t('lib.replaceQ', { name: current.name }), { ok: t('common.yes'), cancel: t('common.cancel') })))
-        return;
+      if (!(await confirm(t('lib.replaceQ', { name: current.name }), { ok: t('common.yes'), cancel: t('common.cancel') }))) return;
     }
     const id = createPlanFromTemplate(training, tp.id, settings.lang, activate);
     onClose();

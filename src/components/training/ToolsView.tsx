@@ -104,7 +104,7 @@ function DecimalWeightBody({ kg, onClose, onSave, onClear, clearLabel, min = 0, 
         inputStyle={{
           textAlign: 'center',
           fontSize: 26,
-          fontWeight: '600',
+          fontWeight: '800',
           height: 58,
           borderColor: invalid ? colors.danger : colors.border,
         }}
@@ -112,7 +112,7 @@ function DecimalWeightBody({ kg, onClose, onSave, onClear, clearLabel, min = 0, 
       />
       <Row style={{ justifyContent: 'center', alignItems: 'center' }} gap={4}>
         <Wheel label={unit} values={wholes} value={whole} onChange={(w) => fromWheels(w, tenth)} width={110} />
-        <T style={{ fontSize: 28, fontWeight: '600', marginTop: 22 }}>,</T>
+        <T style={{ fontSize: 28, fontWeight: '800', marginTop: 22 }}>,</T>
         <Wheel label={t('pr.tenths')} values={TENTHS} value={tenth} onChange={(d) => fromWheels(whole, d)} width={80} />
       </Row>
       <Row style={{ alignSelf: 'stretch' }}>
@@ -309,7 +309,7 @@ function Plate({ p, unit }: { p: number; unit: 'kg' | 'lb' }) {
             width: s.h - 10,
             textAlign: 'center',
             fontSize: 10,
-            fontWeight: '600',
+            fontWeight: '800',
             color: darkText ? '#222' : '#FFF',
             transform: [{ rotate: '-90deg' }],
           }}

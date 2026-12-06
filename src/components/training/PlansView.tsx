@@ -31,7 +31,7 @@ export function PlansView() {
           {isRunning && (
             <Row gap={5}>
               <Ionicons name="radio-button-on" size={16} color={colors.success} />
-              <T v="small" color={colors.success} style={{ fontWeight: '600' }}>
+              <T v="small" color={colors.success} style={{ fontWeight: '800' }}>
                 {t('tr.activeLabel')}
               </T>
             </Row>

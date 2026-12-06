@@ -80,7 +80,7 @@ export default function MessagesScreen() {
                 </View>
                 {item.unread > 0 && (
                   <View style={{ minWidth: 22, height: 22, borderRadius: 11, backgroundColor: colors.accent, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 6 }}>
-                    <T v="caption" color="#FFF" style={{ fontWeight: '600' }}>
+                    <T v="caption" color="#FFF" style={{ fontWeight: '800' }}>
                       {item.unread}
                     </T>
                   </View>

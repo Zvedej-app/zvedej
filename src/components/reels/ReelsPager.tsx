@@ -191,7 +191,7 @@ function ReelItem({
       {rank !== null && rank <= 3 && (
         <View style={[styles.rank, { top: topInset + 8, backgroundColor: rank === 1 ? '#F2C230' : 'rgba(255,255,255,0.9)' }]}>
           <Ionicons name="trophy" size={14} color={colors.primaryStrong} />
-          <T v="small" color="#0A1633" style={{ fontWeight: '600' }}>
+          <T v="small" color="#0A1633" style={{ fontWeight: '800' }}>
             #{rank}
           </T>
         </View>
@@ -207,7 +207,7 @@ function ReelItem({
           style={{ alignItems: 'center', opacity: canLike ? 1 : 0.7 }}
         >
           <Ionicons name={video.likedByMe ? 'heart' : 'heart-outline'} size={36} color={video.likedByMe ? colors.like : '#FFF'} />
-          <T v="small" color="#FFF" style={{ fontWeight: '600' }}>
+          <T v="small" color="#FFF" style={{ fontWeight: '800' }}>
             {video.likesCount}
           </T>
         </Pressable>

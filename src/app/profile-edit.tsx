@@ -1,4 +1,3 @@
-import { Ionicons } from '@expo/vector-icons';
 import * as ImagePicker from 'expo-image-picker';
 import { router } from 'expo-router';
 import React, { useMemo, useState } from 'react';
@@ -266,7 +265,7 @@ export default function ProfileEdit() {
           {parseNum(snatch) && parseNum(cj) ? (
             <T muted>
               {t('pr.total')}:{' '}
-              <T style={{ fontWeight: '600' }}>
+              <T style={{ fontWeight: '800' }}>
                 {formatNumber((parseNum(snatch) ?? 0) + (parseNum(cj) ?? 0))} {unit}
               </T>
             </T>
@@ -363,7 +362,7 @@ function ClubSheet({
                 title={item.name}
                 subtitle={item.city}
                 onPress={() => onPick(item.id)}
-                right={value === item.id ? <Ionicons name="checkmark" size={18} color={colors.primary} /> : undefined}
+                right={value === item.id ? <T color={colors.primary}>✓</T> : undefined}
               />
             </View>
           )}

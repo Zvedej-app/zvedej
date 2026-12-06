@@ -97,7 +97,7 @@ export function TodayView() {
 
       {/* 2) hlavní akce: bez plánu → vytvořit plán, s plánem → dnešní trénink */}
       {!plan ? (
-        <Card style={{ borderRadius: 20, padding: 20, gap: 12 }}>
+        <Card style={{ borderRadius: 22, padding: 18, gap: 12, borderWidth: 1.5, borderColor: colors.primary }}>
           <Row gap={12}>
             <View
               style={{
@@ -162,10 +162,10 @@ export function TodayView() {
           </Row>
         </Card>
       ) : (
-        <Card style={{ borderRadius: 20, padding: 20, gap: 12 }}>
+        <Card style={{ borderRadius: 22, padding: 18, gap: 10, borderWidth: 1.5, borderColor: colors.accent }}>
           <Row style={{ justifyContent: 'space-between' }}>
             <View style={{ flex: 1 }}>
-              <T v="label" muted>
+              <T v="label" color={colors.accent}>
                 {isToday || !day ? t('tr.todayTitle') : t('tr.otherDay')}
               </T>
               <T v="small" muted>
@@ -311,17 +311,25 @@ export function TodayView() {
         />
       ))}
       {newPlans.length > 0 && (
-        <Card style={{ gap: 12 }}>
-          <Row gap={12}>
-            <Ionicons name="paper-plane-outline" size={20} color={colors.success} />
+        <Card style={{ gap: 10, backgroundColor: colors.success, borderColor: colors.success }}>
+          <Row gap={10}>
+            <Ionicons name="paper-plane" size={22} color="#FFF" />
             <View style={{ flex: 1 }}>
-              <T style={{ fontWeight: '600' }}>{t('coach.newPlanBanner', { name: newPlans[0].coachName })}</T>
-              <T v="small" muted>
+              <T style={{ fontWeight: '800' }} color="#FFF">
+                {t('coach.newPlanBanner', { name: newPlans[0].coachName })}
+              </T>
+              <T v="small" color="rgba(255,255,255,0.9)">
                 {newPlans.map((a) => a.plan.name).join(', ')}
               </T>
             </View>
           </Row>
-          <Button small kind="secondary" title={t('coach.gotIt')} onPress={seeNewPlans} style={{ alignSelf: 'flex-start' }} />
+          <Button
+            small
+            kind="secondary"
+            title={t('coach.gotIt')}
+            onPress={seeNewPlans}
+            style={{ alignSelf: 'flex-start', backgroundColor: '#FFF' }}
+          />
         </Card>
       )}
 
@@ -329,12 +337,12 @@ export function TodayView() {
       {plan && (
         <Card onPress={() => router.push(`/plan/${plan.id}`)} style={{ gap: 8 }}>
           <Row gap={10}>
-            <Ionicons name="calendar-outline" size={18} color={colors.textMuted} />
+            <Ionicons name="calendar" size={20} color={colors.success} />
             <View style={{ flex: 1 }}>
-              <T v="caption" muted>
+              <T v="caption" color={colors.success} style={{ fontWeight: '800' }}>
                 {plan.fromCoach ? t('coach.planFrom', { name: plan.fromCoach.coachName }) : t('tr.activePlan')}
               </T>
-              <T style={{ fontWeight: '600', fontSize: 16 }} numberOfLines={1}>
+              <T style={{ fontWeight: '800', fontSize: 16 }} numberOfLines={1}>
                 {plan.name}
               </T>
             </View>
@@ -405,10 +413,10 @@ function Notice({
 }) {
   const { colors } = useSettings();
   return (
-    <Card onPress={onPress} style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+    <Card onPress={onPress} style={{ flexDirection: 'row', alignItems: 'center', gap: 12, borderColor: color, borderWidth: 1.5 }}>
       <Ionicons name={icon} size={22} color={color} />
       <View style={{ flex: 1 }}>
-        <T style={{ fontWeight: '600' }}>{title}</T>
+        <T style={{ fontWeight: '800' }}>{title}</T>
         <T v="caption" muted>
           {sub}
         </T>
@@ -420,22 +428,40 @@ function Notice({
 
 /** Nadpis oddílu: barevná ikona v kroužku, název a volitelný podtitul */
 function SectionHead({
+  icon,
+  color,
   title,
   sub,
 }: {
-  icon?: React.ComponentProps<typeof Ionicons>['name'];
-  color?: string;
+  icon: React.ComponentProps<typeof Ionicons>['name'];
+  color: string;
   title: string;
   sub?: string;
 }) {
   return (
-    <View style={{ marginTop: 8, gap: 2 }}>
-      <T v="h3">{title}</T>
-      {sub ? (
-        <T v="small" muted>
-          {sub.charAt(0).toUpperCase() + sub.slice(1)}
+    <Row gap={10} style={{ marginTop: 6 }}>
+      <View
+        style={{
+          width: 34,
+          height: 34,
+          borderRadius: 17,
+          backgroundColor: color,
+          alignItems: 'center',
+          justifyContent: 'center',
+        }}
+      >
+        <Ionicons name={icon} size={18} color="#FFF" />
+      </View>
+      <View style={{ flex: 1 }}>
+        <T v="h2" style={{ fontSize: 20 }}>
+          {title}
         </T>
-      ) : null}
-    </View>
+        {sub ? (
+          <T v="small" muted>
+            {sub.charAt(0).toUpperCase() + sub.slice(1)}
+          </T>
+        ) : null}
+      </View>
+    </Row>
   );
 }
