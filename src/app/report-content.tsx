@@ -1,3 +1,4 @@
+import { Captcha, captchaRequired } from '../components/Captcha';
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import React, { useState } from 'react';
@@ -30,10 +31,19 @@ export default function ReportContentScreen() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [sent, setSent] = useState(false);
+  const useCaptcha = captchaRequired && api.mode === 'supabase';
+  const [captcha, setCaptcha] = useState<string | null>(null);
+  const [captchaKey, setCaptchaKey] = useState(0);
 
   const csam = category === 'csam';
   const contactOk = csam || (name.trim().length > 1 && EMAIL.test(email.trim()));
-  const ready = location.trim().length >= 3 && !!category && explanation.trim().length >= 10 && contactOk && goodFaith;
+  const ready =
+    location.trim().length >= 3 &&
+    !!category &&
+    explanation.trim().length >= 10 &&
+    contactOk &&
+    goodFaith &&
+    (!useCaptcha || !!captcha);
 
   const send = async () => {
     if (!ready || !category) return;
@@ -47,6 +57,7 @@ export default function ReportContentScreen() {
         name: name.trim(),
         email: email.trim(),
         goodFaith,
+        captchaToken: useCaptcha ? captcha : null,
       });
       setSent(true);
     } catch (e) {
@@ -54,6 +65,10 @@ export default function ReportContentScreen() {
       setError(msg.includes('RATE_LIMIT') ? t('dsa.rateLimit') : t('dsa.failed', { email: OPERATOR.email }));
     } finally {
       setBusy(false);
+      if (useCaptcha) {
+        setCaptcha(null);
+        setCaptchaKey((k) => k + 1);
+      }
     }
   };
 
@@ -155,6 +170,7 @@ export default function ReportContentScreen() {
                 <ListItem icon="checkmark-done-outline" title={t('dsa.goodFaith')} toggle={goodFaith} onToggle={setGoodFaith} />
               </ListGroup>
 
+              {useCaptcha && <Captcha key={captchaKey} onToken={setCaptcha} />}
               {error ? <Banner icon="warning-outline" text={error} /> : null}
               <Button title={t('dsa.send')} icon="flag-outline" kind="danger" onPress={send} loading={busy} disabled={!ready} />
               <T v="caption" muted>

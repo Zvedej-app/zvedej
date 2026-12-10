@@ -1,3 +1,4 @@
+import { Captcha, captchaRequired } from '../components/Captcha';
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -34,13 +35,29 @@ export default function AuthScreen() {
   const [msg, setMsg] = useState<string | null>(null);
 
   const notify = (m: string) => setMsg(m);
+  // CAPTCHA (Cloudflare Turnstile): token platí na jeden pokus, po každém se widget obnoví
+  const useCaptcha = captchaRequired && api.mode === 'supabase';
+  const [captcha, setCaptcha] = useState<string | null>(null);
+  const [captchaKey, setCaptchaKey] = useState(0);
+  const renewCaptcha = () => {
+    setCaptcha(null);
+    setCaptchaKey((k) => k + 1);
+  };
+  const needCaptcha = () => {
+    if (useCaptcha && !captcha) {
+      notify(t('auth.captcha'));
+      return true;
+    }
+    return false;
+  };
 
   const submit = async () => {
     if (!email.includes('@') || password.length < 6) return notify(t('auth.invalid'));
+    if (needCaptcha()) return;
     setBusy(true);
     setMsg(null);
     try {
-      if (mode === 'login') await api.signIn(email, password);
+      if (mode === 'login') await api.signIn(email, password, captcha);
       else {
         const birthDate = parseBirthDate(bDay, bMonth, bYear);
         if (!firstName.trim() || !lastName.trim()) return notify(t('auth.nameRequired'));
@@ -57,6 +74,7 @@ export default function AuthScreen() {
           termsAcceptedAt: new Date().toISOString(),
           country,
           termsVersion: LEGAL_UPDATED,
+          captchaToken: captcha,
         });
         if (r.needsConfirmation)
           notify(age < consentAge(country) ? `${t('auth.checkEmail')}\n\n${t('parent.afterSignup')}` : t('auth.checkEmail'));
@@ -66,6 +84,7 @@ export default function AuthScreen() {
       notify(m.includes('UNDER_AGE') ? t('auth.underAge') : m || t('common.error'));
     } finally {
       setBusy(false);
+      if (useCaptcha) renewCaptcha();
     }
   };
 
@@ -105,6 +124,7 @@ export default function AuthScreen() {
           contentContainerStyle={[{ padding: 20, gap: 12 }, desktop && { padding: 48, flexGrow: 1, justifyContent: 'center' }]}
           keyboardShouldPersistTaps="handled"
         >
+          {useCaptcha && <Captcha key={captchaKey} onToken={setCaptcha} />}
           {mode === 'login' && (
             <View style={{ gap: 8, marginBottom: 6 }}>
               <Button
@@ -112,13 +132,15 @@ export default function AuthScreen() {
                 title={t('guest.start')}
                 loading={guestBusy}
                 onPress={async () => {
+                  if (needCaptcha()) return;
                   setGuestBusy(true);
                   try {
-                    await api.signInGuest();
+                    await api.signInGuest(captcha);
                   } catch (e: any) {
                     notify(e?.message ?? t('common.error'));
                   } finally {
                     setGuestBusy(false);
+                    if (useCaptcha) renewCaptcha();
                   }
                 }}
                 style={{ minHeight: 54, borderRadius: 16, backgroundColor: colors.accent }}
@@ -238,11 +260,14 @@ export default function AuthScreen() {
               title={t('auth.forgot')}
               onPress={async () => {
                 if (!email.includes('@')) return notify(t('auth.invalid'));
+                if (needCaptcha()) return;
                 try {
-                  await api.resetPassword(email);
+                  await api.resetPassword(email, captcha);
                   notify(t('auth.resetSent'));
                 } catch (e: any) {
                   notify(e?.message ?? t('common.error'));
+                } finally {
+                  if (useCaptcha) renewCaptcha();
                 }
               }}
             />

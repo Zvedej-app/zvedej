@@ -26,3 +26,9 @@ export const VIDEO_MAX_MB = 80;
 export const WEB_URL = process.env.EXPO_PUBLIC_WEB_URL ?? 'https://zvedej-app.github.io/zvedej/';
 
 export const FEEDBACK_EMAIL = process.env.EXPO_PUBLIC_FEEDBACK_EMAIL ?? '';
+
+/**
+ * Cloudflare Turnstile (CAPTCHA proti robotům) u registrace, přihlášení, hosta a formuláře DSA.
+ * Bez klíče se CAPTCHA nezobrazuje (vývoj, demo). Klíč patří i do Supabase → Authentication → Bot protection.
+ */
+export const TURNSTILE_SITE_KEY = process.env.EXPO_PUBLIC_TURNSTILE_SITE_KEY ?? '';

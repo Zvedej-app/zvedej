@@ -1051,6 +1051,7 @@ const cs = {
   'notice.report_actioned': 'Obsah, který jsi nahlásil(a), jsme posoudili a zasáhli jsme.',
   'notice.report_dismissed': 'Obsah, který jsi nahlásil(a), jsme posoudili. Podle nás neporušuje zákon ani pravidla, proto zůstává.',
   'safety.reason.illegal': 'Nezákonný obsah',
+  'auth.captcha': 'Nejdřív potvrď, že nejsi robot (políčko nahoře).',
 };
 
 export type TKey = keyof typeof cs;
@@ -2093,6 +2094,7 @@ const en: Dict = {
   'notice.report_actioned': 'We reviewed the content you reported and took action.',
   'notice.report_dismissed': 'We reviewed the content you reported. We found no breach of the law or our rules, so it stays.',
   'safety.reason.illegal': 'Illegal content',
+  'auth.captcha': 'First confirm you are not a robot (the box at the top).',
 };
 
 const sk: Dict = {
@@ -3132,6 +3134,7 @@ const sk: Dict = {
   'notice.report_actioned': 'Obsah, ktorý si nahlásil(a), sme posúdili a zasiahli sme.',
   'notice.report_dismissed': 'Obsah, ktorý si nahlásil(a), sme posúdili. Podľa nás neporušuje zákon ani pravidlá, preto zostáva.',
   'safety.reason.illegal': 'Nezákonný obsah',
+  'auth.captcha': 'Najprv potvrď, že nie si robot (políčko hore).',
 };
 
 export const DICTS: Record<Lang, Dict> = { cs, en, sk };

@@ -228,15 +228,20 @@ export function createSupabaseBackend(): Backend {
       const { data } = sb.auth.onAuthStateChange((_e, s) => cb(toSession(s)));
       return () => data.subscription.unsubscribe();
     },
-    async signIn(email, password) {
-      const { error } = await sb.auth.signInWithPassword({ email: email.trim(), password });
+    async signIn(email, password, captchaToken) {
+      const { error } = await sb.auth.signInWithPassword({
+        email: email.trim(),
+        password,
+        options: captchaToken ? { captchaToken } : undefined,
+      });
       if (error) throw error;
     },
-    async signUp({ email, password, firstName, lastName, birthDate, termsAcceptedAt, country, termsVersion }) {
+    async signUp({ email, password, firstName, lastName, birthDate, termsAcceptedAt, country, termsVersion, captchaToken }) {
       const { data, error } = await sb.auth.signUp({
         email: email.trim(),
         password,
         options: {
+          captchaToken: captchaToken ?? undefined,
           data: {
             first_name: firstName.trim(),
             last_name: lastName.trim(),
@@ -250,8 +255,8 @@ export function createSupabaseBackend(): Backend {
       if (error) throw error;
       return { needsConfirmation: !data.session };
     },
-    async signInGuest() {
-      const { error } = await sb.auth.signInAnonymously();
+    async signInGuest(captchaToken) {
+      const { error } = await sb.auth.signInAnonymously(captchaToken ? { options: { captchaToken } } : undefined);
       if (error) throw error;
     },
     async upgradeGuest({ email, firstName, lastName, birthDate, country, termsVersion }) {
@@ -279,8 +284,8 @@ export function createSupabaseBackend(): Backend {
       if (error) throw error;
       await sb.auth.refreshSession();
     },
-    async resetPassword(email) {
-      const { error } = await sb.auth.resetPasswordForEmail(email.trim());
+    async resetPassword(email, captchaToken) {
+      const { error } = await sb.auth.resetPasswordForEmail(email.trim(), captchaToken ? { captchaToken } : undefined);
       if (error) throw error;
     },
     async signOut() {
@@ -669,6 +674,12 @@ export function createSupabaseBackend(): Backend {
       if (error) throw error;
     },
     async submitPublicReport(input) {
+      // se zapnutou CAPTCHA jde oznámení přes edge funkci, která token ověří u Cloudflare
+      if (input.captchaToken) {
+        const { data, error } = await sb.functions.invoke('submit-report', { body: input });
+        if (error || data?.error) throw new Error(String(data?.error ?? error?.message ?? 'failed'));
+        return;
+      }
       const { error } = await sb.rpc('submit_public_report', {
         p_location: input.location,
         p_category: input.category,

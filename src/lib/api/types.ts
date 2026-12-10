@@ -68,6 +68,8 @@ export interface SignUpInput {
   termsAcceptedAt: string;
   country: Country;
   termsVersion: string;
+  /** token CAPTCHA (Cloudflare Turnstile), pokud je zapnutá */
+  captchaToken?: string | null;
 }
 
 export interface Backend {
@@ -76,16 +78,16 @@ export interface Backend {
   // auth
   getSession(): Promise<Session | null>;
   onAuthChange(cb: (s: Session | null) => void): () => void;
-  signIn(email: string, password: string): Promise<void>;
+  signIn(email: string, password: string, captchaToken?: string | null): Promise<void>;
   signUp(input: SignUpInput): Promise<{ needsConfirmation: boolean }>;
   signInDemo?(): Promise<void>;
   /** vyzkoušet bez registrace */
-  signInGuest(): Promise<void>;
+  signInGuest(captchaToken?: string | null): Promise<void>;
   /** převod hosta na účet: uloží údaje a pošle potvrzovací e-mail; data zůstanou */
   upgradeGuest(input: UpgradeInput): Promise<{ needsConfirmation: boolean }>;
   /** nastaví heslo (po potvrzení e-mailu u převedeného hosta) */
   setPassword(password: string): Promise<void>;
-  resetPassword(email: string): Promise<void>;
+  resetPassword(email: string, captchaToken?: string | null): Promise<void>;
   signOut(): Promise<void>;
   deleteAccount(): Promise<void>;
 
@@ -141,6 +143,7 @@ export interface Backend {
     name: string;
     email: string;
     goodFaith: boolean;
+    captchaToken?: string | null;
   }): Promise<void>;
   listReports(status: 'open' | 'all'): Promise<ContentReport[]>;
   resolveReport(reportId: string, action: ModerationAction, reason: string): Promise<void>;
