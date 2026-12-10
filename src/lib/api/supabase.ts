@@ -1,3 +1,4 @@
+import { clearLocalUserData } from '../localData';
 import 'react-native-url-polyfill/auto';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
@@ -283,7 +284,9 @@ export function createSupabaseBackend(): Backend {
       if (error) throw error;
     },
     async signOut() {
+      const me = await myId();
       await sb.auth.signOut();
+      await clearLocalUserData(me);
     },
     async deleteAccount() {
       const me = await myId();
@@ -296,6 +299,7 @@ export function createSupabaseBackend(): Backend {
       const { error } = await sb.rpc('delete_my_account');
       if (error) throw error;
       await sb.auth.signOut();
+      await clearLocalUserData(me);
     },
 
     async getProfile(id) {

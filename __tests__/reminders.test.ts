@@ -1,5 +1,6 @@
 import { describe, expect, test } from '@jest/globals';
 import { competitionReminders, trainingReminders } from '../src/lib/reminders';
+import { isSafeAppPath } from '../src/lib/safePath';
 import type { FeedItem, TrainingData, TrainingPlan, WorkoutLog } from '../src/lib/types';
 
 // středa 25. 11. 2026, 9:00 místního času
@@ -72,5 +73,20 @@ describe('připomínky závodů klubu', () => {
     expect(r).toHaveLength(1);
     expect(r[0].title).toBe('Závod: MVC Holešova');
     expect(r[0].at).toEqual(new Date(2026, 10, 26, 18, 0, 0));
+  });
+});
+
+
+describe('cesty z upozornění', () => {
+  test('povolí jen vnitřní obrazovky', () => {
+    expect(isSafeAppPath('/training')).toBe(true);
+    expect(isSafeAppPath('/log/abc')).toBe(true);
+    expect(isSafeAppPath('/team/log?athlete=1&log=2')).toBe(true);
+    expect(isSafeAppPath('/')).toBe(true);
+    expect(isSafeAppPath('https://evil.example')).toBe(false);
+    expect(isSafeAppPath('//evil.example/x')).toBe(false);
+    expect(isSafeAppPath('javascript:alert(1)')).toBe(false);
+    expect(isSafeAppPath('/settings')).toBe(false);
+    expect(isSafeAppPath(42)).toBe(false);
   });
 });

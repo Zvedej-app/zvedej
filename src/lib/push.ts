@@ -2,6 +2,7 @@ import * as Notifications from 'expo-notifications';
 import { AndroidImportance } from 'expo-notifications';
 import { Platform } from 'react-native';
 import { api } from './api';
+import { isSafeAppPath } from './safePath';
 
 /**
  * Oznámení mimo časovač pauzy:
@@ -115,7 +116,7 @@ export async function syncReminders(list: Reminder[], names: { social: string; r
 export function onNotificationOpen(open: (url: string) => void) {
   const handle = (r: Notifications.NotificationResponse | null) => {
     const url = r?.notification.request.content.data?.url;
-    if (typeof url === 'string' && r?.actionIdentifier === Notifications.DEFAULT_ACTION_IDENTIFIER) {
+    if (isSafeAppPath(url) && r?.actionIdentifier === Notifications.DEFAULT_ACTION_IDENTIFIER) {
       open(url);
       Notifications.clearLastNotificationResponse();
     }
@@ -124,3 +125,4 @@ export function onNotificationOpen(open: (url: string) => void) {
   const sub = Notifications.addNotificationResponseReceivedListener(handle);
   return () => sub.remove();
 }
+
