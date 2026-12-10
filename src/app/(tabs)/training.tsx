@@ -6,7 +6,7 @@ import { LogView } from '../../components/training/LogView';
 import { TodayView } from '../../components/training/TodayView';
 import { ToolsView } from '../../components/training/ToolsView';
 import { OfflineBadge } from '../../components/OfflineBadge';
-import { Header, IconButton, Screen, Segmented, T } from '../../components/ui';
+import { Header, Screen, Segmented, T } from '../../components/ui';
 import { TourTarget } from '../../components/tour/TourTarget';
 import { radius } from '../../lib/theme';
 import { useTabEnter } from '../../lib/tabReset';
@@ -23,14 +23,7 @@ export default function TrainingScreen() {
   useTabEnter('training', () => setTab('today'));
   return (
     <Screen>
-      <Header
-        title={t('tab.training')}
-        right={
-          <TourTarget id="tr-add">
-            <IconButton name="add-circle-outline" size={26} label={t('tr.createPlan')} onPress={() => router.push('/plan/new')} />
-          </TourTarget>
-        }
-      />
+      <Header title={t('tab.training')} />
       {/* Plány (a u trenéra Tým) jako samostatná tlačítka mezi nadpisem a přepínačem */}
       <TourTarget id="tr-plans" style={{ flexDirection: 'row', gap: 10, marginHorizontal: 16, marginTop: 10 }}>
         <BigLink

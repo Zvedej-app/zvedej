@@ -6,7 +6,7 @@ import React, { useState } from 'react';
 import { Platform, View } from 'react-native';
 import { AppIcon } from '../../components/Logo';
 import { NotificationSettings } from '../../components/NotificationSettings';
-import { Banner, Button, Header, IconButton, ListGroup, ListItem, Row, Screen, Segmented, Sheet, T } from '../../components/ui';
+import { Banner, Button, Header, ListGroup, ListItem, Row, Screen, Segmented, Sheet, T } from '../../components/ui';
 import { TourTarget } from '../../components/tour/TourTarget';
 import { range, Wheel } from '../../components/WheelPicker';
 import { api } from '../../lib/api';
@@ -55,10 +55,7 @@ export default function SettingsScreen() {
 
   return (
     <Screen>
-      <Header
-        title={t('tab.settings')}
-        right={<IconButton name="help-circle-outline" size={26} label={t('help.title')} onPress={() => router.push('/help')} />}
-      />
+      <Header title={t('tab.settings')} />
       <View style={{ flex: 1 }}>
         <Screen scroll edges={[]}>
           {session?.isAnonymous && (

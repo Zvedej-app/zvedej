@@ -44,7 +44,6 @@ export default function PlanLibrary() {
         title={t('lib.title')}
       />
       <ScrollView contentContainerStyle={{ padding: 16, gap: 12, paddingBottom: 48 }}>
-        <T muted>{t('lib.subtitle')}</T>
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8 }}>
           {(['all', 'beginner', 'intermediate', 'advanced', 'technique', 'strength', 'competition'] as Filter[]).map((f) => (
             <Chip

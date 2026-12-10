@@ -24,7 +24,6 @@ export const TOUR_STEPS: Step[] = [
   { target: 'tab-training', route: '/training', icon: 'barbell', title: 'tour.2.t', text: 'tour.2.x' },
   { target: 'tr-plans', route: '/training', icon: 'calendar', title: 'tour.3.t', text: 'tour.3.x' },
   { target: 'tr-seg', route: '/training', icon: 'albums', title: 'tour.4.t', text: 'tour.4.x' },
-  { target: 'tr-add', route: '/training', icon: 'add-circle', title: 'tour.5.t', text: 'tour.5.x' },
   { target: 'tab-challenge', route: '/challenge', icon: 'play-circle', title: 'tour.6.t', text: 'tour.6.x' },
   { target: 'tab-settings', route: '/settings', icon: 'settings', title: 'tour.7.t', text: 'tour.7.x' },
   { target: 'tab-profile', route: '/profile', icon: 'person-circle', title: 'tour.8.t', text: 'tour.8.x' },
