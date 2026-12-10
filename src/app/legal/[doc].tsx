@@ -1,7 +1,7 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import React from 'react';
 import { ScrollView, View } from 'react-native';
-import { Banner, Header, IconButton, Screen, T } from '../../components/ui';
+import { Banner, Button, Header, IconButton, Screen, T } from '../../components/ui';
 import { LEGAL_UPDATED, OPERATOR, legalDoc, type LegalDoc } from '../../data/legal';
 import { useSettings } from '../../providers/SettingsProvider';
 
@@ -45,6 +45,15 @@ export default function LegalScreen() {
             ))}
           </View>
         ))}
+        {kind !== 'privacy' && (
+          <Button
+            kind="secondary"
+            icon="flag-outline"
+            title={t('dsa.open')}
+            onPress={() => router.push('/report-content')}
+            style={{ alignSelf: 'flex-start' }}
+          />
+        )}
         <View style={{ height: 24 }} />
       </ScrollView>
     </Screen>

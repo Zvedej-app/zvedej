@@ -20,8 +20,7 @@ import type {
   ModerationNotice,
   MonthlyWinner,
   Profile,
-  TrainingData,
-} from '../types';
+  TrainingData, IllegalCategory } from '../types';
 
 export interface Session {
   userId: string;
@@ -134,6 +133,15 @@ export interface Backend {
   isBlockedByMe(userId: string): Promise<boolean>;
   reportUser(userId: string, reason: string): Promise<void>;
   reportMessage(messageId: string, reason: string): Promise<void>;
+  /** veřejný formulář nahlášení nezákonného obsahu (funguje i bez přihlášení) */
+  submitPublicReport(input: {
+    location: string;
+    category: IllegalCategory;
+    explanation: string;
+    name: string;
+    email: string;
+    goodFaith: boolean;
+  }): Promise<void>;
   listReports(status: 'open' | 'all'): Promise<ContentReport[]>;
   resolveReport(reportId: string, action: ModerationAction, reason: string): Promise<void>;
   unbanUser(userId: string): Promise<void>;

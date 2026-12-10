@@ -8,7 +8,8 @@ import { radius } from '../../lib/theme';
 import { useSettings } from '../../providers/SettingsProvider';
 import { Button, Field, ListGroup, ListItem, Sheet, T } from '../ui';
 
-const REASONS = ['spam', 'abuse', 'sexual', 'fake', 'minor', 'other'] as const;
+// „illegal“ = oznámení nezákonného obsahu podle čl. 16 DSA (vysvětlení a prohlášení o dobré víře povinné)
+const REASONS = ['illegal', 'spam', 'abuse', 'sexual', 'fake', 'minor', 'other'] as const;
 
 export type ReportTarget = { kind: 'user'; userId: string } | { kind: 'message'; messageId: string; userId: string };
 
@@ -29,19 +30,26 @@ export function ReportSheet({
   const [reason, setReason] = useState<(typeof REASONS)[number] | null>(null);
   const [details, setDetails] = useState('');
   const [alsoBlock, setAlsoBlock] = useState(true);
+  const [goodFaith, setGoodFaith] = useState(false);
+  const illegal = reason === 'illegal';
+  const ready = !!reason && (!illegal || (details.trim().length >= 10 && goodFaith));
   const [busy, setBusy] = useState(false);
 
   const close = () => {
     setReason(null);
     setDetails('');
     setAlsoBlock(true);
+    setGoodFaith(false);
     onClose();
   };
 
   const send = async () => {
-    if (!target || !reason) return;
+    if (!target || !reason || !ready) return;
     setBusy(true);
-    const text = [t(`safety.reason.${reason}` as TKey), details.trim()].filter(Boolean).join(' – ').slice(0, 500);
+    const text = [t(`safety.reason.${reason}` as TKey), details.trim(), illegal ? t('dsa.goodFaithShort') : '']
+      .filter(Boolean)
+      .join(' – ')
+      .slice(0, 500);
     try {
       if (target.kind === 'message') await api.reportMessage(target.messageId, text);
       else await api.reportUser(target.userId, text);
@@ -97,11 +105,23 @@ export function ReportSheet({
             );
           })}
         </View>
-        <Field label={t('safety.details')} value={details} onChangeText={setDetails} maxLength={400} />
+        <Field
+          label={illegal ? t('dsa.explanation') : t('safety.details')}
+          hint={illegal ? t('dsa.explanationHint') : undefined}
+          value={details}
+          onChangeText={setDetails}
+          maxLength={400}
+          multiline={illegal}
+        />
+        {illegal && (
+          <ListGroup>
+            <ListItem icon="checkmark-done-outline" title={t('dsa.goodFaith')} toggle={goodFaith} onToggle={setGoodFaith} />
+          </ListGroup>
+        )}
         <ListGroup>
           <ListItem icon="ban-outline" title={t('safety.alsoBlock')} toggle={alsoBlock} onToggle={setAlsoBlock} />
         </ListGroup>
-        <Button title={t('safety.send')} kind="danger" icon="flag-outline" onPress={send} loading={busy} disabled={!reason} />
+        <Button title={t('safety.send')} kind="danger" icon="flag-outline" onPress={send} loading={busy} disabled={!ready} />
       </ScrollView>
     </Sheet>
   );

@@ -112,6 +112,8 @@ function App() {
           </Stack.Protected>
           {/* právní texty jsou dostupné i bez přihlášení (odkaz z registrace) */}
           <Stack.Screen name="legal/[doc]" />
+          {/* veřejný formulář pro nahlášení nezákonného obsahu (DSA čl. 16) – i bez účtu */}
+          <Stack.Screen name="report-content" />
           {/* stránka pro rodiče s odkazem ze žádosti o souhlas (rodič nemusí mít účet) */}
           <Stack.Screen name="parent/[token]" />
         </Stack>

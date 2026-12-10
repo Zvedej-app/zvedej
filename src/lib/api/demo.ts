@@ -893,6 +893,34 @@ export function createDemoBackend(): Backend {
     async reportMessage(messageId, reason) {
       await addReport('message', null, messageId, reason);
     },
+    async submitPublicReport(input) {
+      const me = (await session())?.userId ?? null;
+      const r: ContentReport = {
+        id: uuid(),
+        kind: 'external',
+        status: 'open',
+        reason: input.explanation,
+        snapshot: input.location,
+        resolution: null,
+        createdAt: new Date().toISOString(),
+        handledAt: null,
+        reporterId: me,
+        reporterName: '',
+        targetUserId: null,
+        targetName: '',
+        targetBanned: false,
+        messageId: null,
+        videoId: null,
+        videoUrl: null,
+        videoHidden: null,
+        sameTargetReports: 0,
+        notifierName: input.name || null,
+        notifierEmail: input.email || null,
+        location: input.location,
+        category: input.category,
+      };
+      await set(K.reports, [...(await get<ContentReport[]>(K.reports, [])), r]);
+    },
     async listReports(status) {
       const all = await get<ContentReport[]>(K.reports, []);
       return (status === 'open' ? all.filter((r) => r.status === 'open') : all).sort((a, b) =>

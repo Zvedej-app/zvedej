@@ -96,6 +96,10 @@ function mapReport(r: Row): ContentReport {
     videoUrl: r.video_url,
     videoHidden: r.video_hidden,
     sameTargetReports: Number(r.same_target_reports ?? 0),
+    notifierName: r.notifier_name ?? null,
+    notifierEmail: r.notifier_email ?? null,
+    location: r.location ?? null,
+    category: r.category ?? null,
   };
 }
 
@@ -659,6 +663,17 @@ export function createSupabaseBackend(): Backend {
         .from('content_reports')
         .insert({ reporter_id: me, kind: 'message', message_id: messageId, reason });
       if (error) throw error;
+    },
+    async submitPublicReport(input) {
+      const { error } = await sb.rpc('submit_public_report', {
+        p_location: input.location,
+        p_category: input.category,
+        p_explanation: input.explanation,
+        p_name: input.name,
+        p_email: input.email,
+        p_good_faith: input.goodFaith,
+      });
+      if (error) throw new Error(error.message);
     },
     async listReports(status) {
       const { data, error } = await sb.rpc('admin_list_reports', { p_status: status === 'open' ? 'open' : null });

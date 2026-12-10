@@ -73,7 +73,10 @@ export interface Profile {
   createdAt: string;
 }
 
-export type ReportKind = 'user' | 'message' | 'video';
+export type ReportKind = 'user' | 'message' | 'video' | 'external';
+
+/** Kategorie nahlášení nezákonného obsahu (veřejný formulář podle čl. 16 DSA) */
+export type IllegalCategory = 'illegal' | 'csam' | 'violence' | 'hate' | 'privacy' | 'copyright' | 'fraud' | 'other';
 export type ReportStatus = 'open' | 'dismissed' | 'actioned';
 export type ModerationAction = 'dismiss' | 'remove' | 'ban';
 
@@ -97,11 +100,16 @@ export interface ContentReport {
   videoHidden: boolean | null;
   /** Počet otevřených nahlášení stejného uživatele */
   sameTargetReports: number;
+  /** nahlášení z veřejného formuláře: kdo, kontakt, kde je obsah, kategorie */
+  notifierName?: string | null;
+  notifierEmail?: string | null;
+  location?: string | null;
+  category?: IllegalCategory | null;
 }
 
 export interface ModerationNotice {
   id: string;
-  kind: 'content_removed' | 'banned' | 'unbanned' | 'appeal_upheld' | 'appeal_granted';
+  kind: 'content_removed' | 'banned' | 'unbanned' | 'appeal_upheld' | 'appeal_granted' | 'report_actioned' | 'report_dismissed';
   reason: string | null;
   createdAt: string;
 }

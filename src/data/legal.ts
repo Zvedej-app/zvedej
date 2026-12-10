@@ -5,6 +5,10 @@
  * Údaje v [hranatých závorkách] doplní provozovatel (OPERATOR níže).
  */
 import type { Lang } from '../lib/i18n';
+import { WEB_URL } from '../lib/config';
+
+/** veřejný formulář pro nahlášení nezákonného obsahu (DSA čl. 16) */
+export const REPORT_URL = `${WEB_URL.replace(/\/$/, '')}/report-content`;
 
 export const LEGAL_UPDATED = '2026-11-25';
 
@@ -313,7 +317,7 @@ const TERMS: Record<Lang, LegalSection[]> = {
         'Nevhodný obsah, zprávu nebo uživatele můžete nahlásit přímo v aplikaci. Nežádoucího uživatele můžete zablokovat – nebude vám moci psát ani posílat žádosti o přátelství.',
         'Nahlášení posuzujeme bez zbytečného odkladu. Obsah porušující tato pravidla nebo zákon můžeme skrýt či odstranit a v závažných nebo opakovaných případech zablokovat účet. Video s pěti nahlášeními se automaticky skryje do posouzení.',
         'O odstranění obsahu nebo blokaci účtu vás informujeme v aplikaci i s odůvodněním. Do 6 měsíců můžete přímo v aplikaci požádat o přezkum (odvolání); posoudí ho člověk a výsledek vám oznámíme. Zachována zůstává možnost obrátit se na soud nebo orgán mimosoudního řešení sporů.',
-        'Kdokoli (i bez účtu) může nahlásit nezákonný obsah na kontaktní e-mail. Uveďte prosím, o jaký obsah jde, kde se nachází a proč je podle vás nezákonný.',
+        `Kdokoli (i bez účtu) může nahlásit nezákonný obsah formulářem ${REPORT_URL} (v aplikaci Nastavení → Nahlásit nezákonný obsah) nebo na kontaktní e-mail. Uveďte, kde se obsah nachází, proč je podle vás nezákonný, své jméno a e-mail (u obsahu zneužívajícího děti nejsou povinné) a prohlášení, že informace uvádíte v dobré víře. Přijetí potvrdíme a o rozhodnutí vás informujeme.`,
         `Kontaktní místo pro uživatele i orgány podle nařízení o digitálních službách (DSA): ${OPERATOR.email}.`,
       ],
     },
@@ -363,7 +367,7 @@ const TERMS: Record<Lang, LegalSection[]> = {
       p: [
         'Nevhodný obsah, správu alebo používateľa môžete nahlásiť v aplikácii a nežiaduceho používateľa zablokovať.',
         'Obsah porušujúci pravidlá môžeme skryť alebo odstrániť a v závažných prípadoch zablokovať účet. O odstránení vás informujeme v aplikácii aj s odôvodnením. Do 6 mesiacov môžete priamo v aplikácii požiadať o preskúmanie (odvolanie).',
-        'Ktokoľvek (aj bez účtu) môže nahlásiť nezákonný obsah na kontaktný e-mail.',
+        `Ktokoľvek (aj bez účtu) môže nahlásiť nezákonný obsah formulárom ${REPORT_URL} (v aplikácii Nastavenia → Nahlásiť nezákonný obsah) alebo na kontaktný e-mail. Prijatie potvrdíme a o rozhodnutí vás budeme informovať.`,
         `Kontaktné miesto podľa nariadenia o digitálnych službách (DSA): ${OPERATOR.email}.`,
       ],
     },
@@ -403,7 +407,7 @@ const TERMS: Record<Lang, LegalSection[]> = {
       p: [
         'You can report content, messages or users in the app and block unwanted users.',
         'We may hide or remove content that breaks these rules or the law and, in serious cases, suspend accounts. We notify you in the app with a statement of reasons. Within 6 months you can request a review (appeal) right in the app; a person will review it.',
-        'Anyone (even without an account) can report illegal content to the contact e-mail.',
+        `Anyone (even without an account) can report illegal content using the form at ${REPORT_URL} (in the app: Settings → Report illegal content) or by e-mail. We confirm receipt and inform you of our decision.`,
         `Point of contact under the Digital Services Act (DSA): ${OPERATOR.email}.`,
       ],
     },
@@ -427,7 +431,7 @@ const CONTACT: Record<Lang, LegalSection[]> = {
       h: 'Kontaktní místo (DSA)',
       p: [
         `Jednotné kontaktní místo pro uživatele i pro orgány členských států, Evropskou komisi a Evropský sbor pro digitální služby (čl. 11 a 12 nařízení 2022/2065): ${OPERATOR.email}. Komunikujeme česky, slovensky a anglicky.`,
-        'Nahlášení nezákonného obsahu je možné přímo v aplikaci nebo e-mailem i bez účtu.',
+        `Nahlášení nezákonného obsahu (čl. 16 DSA): formulář ${REPORT_URL}, přímo v aplikaci nebo e-mailem – i bez účtu.`,
       ],
     },
     {
@@ -449,6 +453,7 @@ const CONTACT: Record<Lang, LegalSection[]> = {
       h: 'Kontaktné miesto (DSA)',
       p: [
         `Jednotné kontaktné miesto pre používateľov aj orgány (čl. 11 a 12 nariadenia 2022/2065): ${OPERATOR.email}. Komunikujeme po česky, slovensky a anglicky.`,
+        `Nahlásenie nezákonného obsahu (čl. 16 DSA): formulár ${REPORT_URL}, priamo v aplikácii alebo e-mailom – aj bez účtu.`,
       ],
     },
     {
@@ -470,6 +475,7 @@ const CONTACT: Record<Lang, LegalSection[]> = {
       h: 'Point of contact (DSA)',
       p: [
         `Single point of contact for users and authorities (Art. 11 and 12 of Regulation 2022/2065): ${OPERATOR.email}. Languages: Czech, Slovak, English.`,
+        `Reporting illegal content (Art. 16 DSA): form at ${REPORT_URL}, in the app or by e-mail – no account needed.`,
       ],
     },
     {

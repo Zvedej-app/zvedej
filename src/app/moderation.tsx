@@ -1,3 +1,4 @@
+import * as Linking from 'expo-linking';
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import * as WebBrowser from 'expo-web-browser';
@@ -25,7 +26,12 @@ import type { ContentReport, ModerationAction, ModerationAppeal } from '../lib/t
 import { useAuth } from '../providers/AuthProvider';
 import { useSettings } from '../providers/SettingsProvider';
 
-const KIND_ICON = { user: 'person-outline', message: 'chatbubble-outline', video: 'videocam-outline' } as const;
+const KIND_ICON = {
+  user: 'person-outline',
+  message: 'chatbubble-outline',
+  video: 'videocam-outline',
+  external: 'globe-outline',
+} as const;
 
 /** Přehled nahlášení pro správce: posouzení, odstranění obsahu, zablokování účtu. */
 export default function ModerationScreen() {
@@ -138,23 +144,51 @@ export default function ModerationScreen() {
                     </T>
                   </Row>
 
-                  <T v="small">
+                  {r.kind === 'external' ? (
+                    <>
+                      {r.category ? (
+                        <T v="small" color={colors.danger} style={{ fontWeight: '700' }}>
+                          {t(`dsa.cat.${r.category}` as TKey)}
+                        </T>
+                      ) : null}
+                      <T v="small" muted>
+                        {t('mod.notifier')}: {[r.notifierName, r.notifierEmail].filter(Boolean).join(' · ') || t('dsa.anonymous')}
+                      </T>
+                      {r.notifierEmail ? (
+                        <Button
+                          small
+                          kind="ghost"
+                          icon="mail-outline"
+                          title={t('mod.replyNotifier')}
+                          onPress={() =>
+                            Linking.openURL(`mailto:${r.notifierEmail}?subject=${encodeURIComponent(t('mod.replySubject'))}`)
+                          }
+                          style={{ alignSelf: 'flex-start' }}
+                        />
+                      ) : null}
+                    </>
+                  ) : null}
+                  {r.kind !== 'external' && (
+                    <T v="small">
+                      <T v="small" muted>
+                        {t('mod.target')}:{' '}
+                      </T>
+                      <T
+                        v="small"
+                        color={colors.primary}
+                        style={{ fontWeight: '700' }}
+                        onPress={r.targetUserId ? () => router.push(`/user/${r.targetUserId}`) : undefined}
+                      >
+                        {r.targetName || '—'}
+                      </T>
+                      {r.targetBanned ? <T v="small" color={colors.danger}>{`  ${t('mod.banned')}`}</T> : null}
+                    </T>
+                  )}
+                  {r.kind !== 'external' && (
                     <T v="small" muted>
-                      {t('mod.target')}:{' '}
+                      {t('mod.reporter')}: {r.reporterName || '—'}
                     </T>
-                    <T
-                      v="small"
-                      color={colors.primary}
-                      style={{ fontWeight: '700' }}
-                      onPress={r.targetUserId ? () => router.push(`/user/${r.targetUserId}`) : undefined}
-                    >
-                      {r.targetName || '—'}
-                    </T>
-                    {r.targetBanned ? <T v="small" color={colors.danger}>{`  ${t('mod.banned')}`}</T> : null}
-                  </T>
-                  <T v="small" muted>
-                    {t('mod.reporter')}: {r.reporterName || '—'}
-                  </T>
+                  )}
                   {r.reason ? (
                     <T v="small">
                       <T v="small" muted>
