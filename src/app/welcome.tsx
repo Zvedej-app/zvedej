@@ -229,7 +229,7 @@ export default function Welcome() {
                     justifyContent: 'center',
                   }}
                 >
-                  <Ionicons name="checkmark" size={54} color="#4CBB17" />
+                  <Ionicons name="checkmark" size={54} color="#2E9E4F" />
                 </View>
                 <T color="#FFF" style={{ fontSize: 28, lineHeight: 34, fontFamily: FONTS.black, textAlign: 'center' }}>
                   {t('wel.doneTitle')}

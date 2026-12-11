@@ -309,7 +309,7 @@ function RecordBody({
         {formatNumber(record.kg, Number.isInteger(record.kg) ? 0 : 1)}
         <Text style={txt(30, FONTS.black, GOLD)}> kg</Text>
       </Text>
-      <View style={{ backgroundColor: '#4CBB17', borderRadius: 999, paddingHorizontal: 14 * u, paddingVertical: 5 * u }}>
+      <View style={{ backgroundColor: '#2E9E4F', borderRadius: 999, paddingHorizontal: 14 * u, paddingVertical: 5 * u }}>
         <Text style={txt(16, FONTS.black)}>+{kgText(diff)}</Text>
       </View>
       <Text style={txt(14, FONTS.medium, 'rgba(255,255,255,0.75)')}>{date}</Text>

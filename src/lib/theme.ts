@@ -25,19 +25,19 @@ export interface Palette {
   other: string;
 }
 
-/** Tmavě modrá (navy #000072), červená #D4060D, bílá */
-export const FLAG = { blue: '#000072', red: '#D4060D', white: '#FFFFFF' };
+/** Barvy české státní vlajky: modrá #11457E, červená #D7141A, bílá */
+export const FLAG = { blue: '#11457E', red: '#D7141A', white: '#FFFFFF' };
 
 export const BLUE = {
-  50: '#EEF2F7',
-  100: '#DDE6F2',
+  50: '#EEF3F9',
+  100: '#DCE7F4',
   200: '#A9BFDC',
   300: '#6F93C3',
   400: '#3F6FAE',
-  500: '#14148A',
-  600: '#000072',
-  700: '#000060',
-  800: '#00004D',
+  500: '#1A56A0',
+  600: '#11457E',
+  700: '#0B3260',
+  800: '#082447',
   900: '#071B35',
   950: '#07142A',
 };
@@ -45,19 +45,19 @@ export const BLUE = {
 export const lightPalette: Palette = {
   bg: '#FFFFFF',
   surface: '#F5F7FA',
-  surfaceAlt: '#EEF2F7',
+  surfaceAlt: '#EEF3F9',
   border: '#DCE3EC',
-  text: '#0A1633',
+  text: '#0B1B33',
   textMuted: '#52627A',
   primary: FLAG.blue,
-  primaryStrong: '#000060',
-  primarySoft: '#DDE6F2',
+  primaryStrong: '#0B3260',
+  primarySoft: '#DCE7F4',
   onPrimary: '#FFFFFF',
   accent: FLAG.red,
-  accentSoft: '#F8DADC',
-  danger: '#D4060D',
-  success: '#4CBB17',
-  successText: '#2E7D12',
+  accentSoft: '#F9DCDD',
+  danger: '#D7141A',
+  success: '#2E9E4F',
+  successText: '#1F7A3A',
   like: FLAG.red,
   tabBar: '#FFFFFF',
   overlay: 'rgba(7,20,42,0.55)',
@@ -77,15 +77,15 @@ export const darkPalette: Palette = {
   primaryStrong: '#8DB4E3',
   primarySoft: '#16335E',
   onPrimary: '#FFFFFF',
-  accent: '#D4060D',
+  accent: '#D7141A',
   accentSoft: '#3A0B12',
-  danger: '#D4060D',
-  success: '#4CBB17',
-  successText: '#4CBB17',
-  like: '#D4060D',
+  danger: '#D7141A',
+  success: '#2E9E4F',
+  successText: '#2E9E4F',
+  like: '#D7141A',
   tabBar: '#061226',
   overlay: 'rgba(0,0,0,0.6)',
-  mcr: '#D4060D',
+  mcr: '#D7141A',
   liga: '#4F86C9',
   other: '#8A97AB',
 };

@@ -148,7 +148,7 @@ export default function ChallengeScreen() {
                   </T>
                 </View>
                 <Row gap={4}>
-                  <Ionicons name="heart" size={16} color="#D4060D" />
+                  <Ionicons name="heart" size={16} color="#D7141A" />
                   <T color="#FFF" style={{ fontWeight: '800' }}>
                     {item.likesCount}
                   </T>
@@ -190,7 +190,7 @@ export default function ChallengeScreen() {
                   {formatMonth(item.month, locale)}
                 </T>
                 <Row gap={4}>
-                  <Ionicons name="heart" size={13} color="#D4060D" />
+                  <Ionicons name="heart" size={13} color="#D7141A" />
                   <T v="caption" color="#FFF">
                     {item.likes}
                   </T>

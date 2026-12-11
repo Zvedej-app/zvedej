@@ -18,7 +18,7 @@
     "android": {
       "package": "cz.sladkyvejvoda.zvedej",
       "adaptiveIcon": {
-        "backgroundColor": "#000072",
+        "backgroundColor": "#11457E",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
@@ -29,7 +29,7 @@
       "favicon": "./assets/favicon.png",
       "name": "Zvedej",
       "shortName": "Zvedej",
-      "themeColor": "#000072",
+      "themeColor": "#11457E",
       "backgroundColor": "#FFFFFF",
       "output": "single"
     },
@@ -41,7 +41,7 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#000072",
+          "backgroundColor": "#11457E",
           "image": "./assets/splash-icon.png",
           "imageWidth": 220,
           "dark": {
@@ -65,7 +65,7 @@
         "expo-notifications",
         {
           "icon": "./assets/icon.png",
-          "color": "#000072",
+          "color": "#11457E",
           "sounds": [
             "./assets/sounds/gong.wav",
             "./assets/sounds/whistle.wav",

@@ -18,7 +18,7 @@ import { useTraining } from '../providers/TrainingProvider';
 type Filter = 'all' | TemplateLevel | TemplateGoal;
 
 // tmavší odstíny, aby byl bílý text na štítku čitelný (kontrast ≥ 4,5 : 1)
-const LEVEL_COLOR: Record<TemplateLevel, string> = { beginner: '#2E7D12', intermediate: '#B35F00', advanced: '#D4060D' };
+const LEVEL_COLOR: Record<TemplateLevel, string> = { beginner: '#1F7A3A', intermediate: '#B35F00', advanced: '#D7141A' };
 const GOAL_ICON: Record<TemplateGoal, React.ComponentProps<typeof Ionicons>['name']> = {
   technique: 'school',
   general: 'barbell',
